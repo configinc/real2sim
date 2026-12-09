@@ -1,0 +1,421 @@
+{
+  "expected": 80,
+  "baseline_successes": 54,
+  "candidate_successes": 51,
+  "aggregate_nonregression": false,
+  "gained": [
+    "fdaa829a"
+  ],
+  "lost": [
+    "02801f02",
+    "2820c854",
+    "98519817",
+    "d0e31f7c"
+  ],
+  "score_sha256": {
+    "baseline": "983bf9f12b14722c57a27da7cbd90868eb86a48f36781220737eec02deda1411",
+    "candidate": "a70ca54f7e03ace783a7890de767d9386cd8d2e0611cef1f0cb43463b328ab5b"
+  },
+  "rows": [
+    {
+      "id": "02801f02",
+      "baseline": true,
+      "candidate": false
+    },
+    {
+      "id": "02dbc125",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "0596f2b2",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "0af73e38",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "0f23b104",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "16cecbe0",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "1c557efb",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "1ecdc303",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "2533b530",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "25c734ab",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "266766f9",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "2820c854",
+      "baseline": true,
+      "candidate": false
+    },
+    {
+      "id": "2c97ff54",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "2d90f518",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "2dda08c1",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "300426e8",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "308ca5a1",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "344c5301",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "4398056a",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "43a6a287",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "44f73d05",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "4bc71371",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "54b347e4",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "558300dd",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "580e4155",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "58c48b65",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "59168f18",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "6119bdf0",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "6650a6e1",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "6781d99f",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "683417bc",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "69f5b32a",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "6d46d6df",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "70f41135",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "7a2b58b6",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "7d50be33",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "88f321d0",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "8f72fd9c",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "903981b6",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "922946a8",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "955d5bd4",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "98519817",
+      "baseline": true,
+      "candidate": false
+    },
+    {
+      "id": "9964fcc9",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "9b17aa63",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "9b1f685e",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "9ee7ace7",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "a2542280",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "a3be3afa",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "a6dbfd83",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "a767c1eb",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "a84314f2",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "a99fe93c",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "af7e2223",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "b2d8de54",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "b557f46e",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "b5dd40a4",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "b7586d96",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "b886eb35",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "bad8aae1",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "bdd4d533",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "c50ccbcc",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "c975e2cd",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "ce73cfad",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "d05a0f57",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "d0e31f7c",
+      "baseline": true,
+      "candidate": false
+    },
+    {
+      "id": "d23765c0",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "d790b154",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "d80a986d",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "d86fa99a",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "db35f573",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "ddbd0479",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "e3f2c7a1",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "e4c18e21",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "e506980f",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "e50c274c",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "f0d0d43c",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "f9053f8e",
+      "baseline": false,
+      "candidate": false
+    },
+    {
+      "id": "f9b63fe4",
+      "baseline": true,
+      "candidate": true
+    },
+    {
+      "id": "fdaa829a",
+      "baseline": false,
+      "candidate": true
+    },
+    {
+      "id": "ff8f43cc",
+      "baseline": true,
+      "candidate": true
+    }
+  ]
+}

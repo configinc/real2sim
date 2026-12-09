@@ -52,3 +52,5 @@ MUJOCO_GL=egl simbench evaluate lge-demo-padlock --policy my_policy:act --images
 환경 추가·배포 절차와 제약은 [영문 README](README.md), [환경 계약](docs/environment-contract.md), [환경 추가](docs/adding-environments.md)를 참고하십시오.
 
 이번 버전의 실제 검증 결과와 미검증 범위는 [검증 기록](docs/validation.md)에 정리했습니다. 원본 80개 궤적으로 응답 모델을 재생성하는 `tools/fit_response.py`도 포함되어 있습니다.
+
+캐비닛 간격 수정 검증: [80개 전체 비교 결과](validation/cabinet-clearance-2026-12-09/README.md). 2/4/6 mm 후보 모두 성공률이 낮아져 배포 환경은 0.1.0을 유지합니다.

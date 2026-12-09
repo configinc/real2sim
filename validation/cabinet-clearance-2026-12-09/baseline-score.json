@@ -1,0 +1,1344 @@
+{
+  "completed": 80,
+  "seated": 54,
+  "unlocked": 54,
+  "errors": 0,
+  "diagnostic_runs": 0,
+  "target_eligible_unlocked": 54,
+  "rows": [
+    {
+      "id": "02801f02",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 32.32,
+        "depth_mm": 24.453006835626624,
+        "lateral_mm": 1.2601659662066038,
+        "axis_deg": 5.810463315835491,
+        "roll_deg": 4.215455805078315
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2732173120890937
+    },
+    {
+      "id": "02dbc125",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 39.02,
+        "depth_mm": 20.47680242637255,
+        "lateral_mm": 17.596093713435415,
+        "axis_deg": 13.566701167557508,
+        "roll_deg": 11.706625827457863
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.12718049592810804
+    },
+    {
+      "id": "0596f2b2",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 32.72,
+        "depth_mm": 26.433564907871606,
+        "lateral_mm": 1.1337528636235952,
+        "axis_deg": 3.3895502880675195,
+        "roll_deg": 1.1693880576399585
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.11689977403698962
+    },
+    {
+      "id": "0af73e38",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.98,
+        "depth_mm": 23.645890117579434,
+        "lateral_mm": 0.4444275376102729,
+        "axis_deg": 1.4212689858040362,
+        "roll_deg": 3.1549457304528947
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.25552851318503494
+    },
+    {
+      "id": "0f23b104",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 39.86,
+        "depth_mm": 26.090194370231643,
+        "lateral_mm": 14.710344497963849,
+        "axis_deg": 2.78206245391643,
+        "roll_deg": 54.791580395446104
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.13684102377830365
+    },
+    {
+      "id": "16cecbe0",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 44.28,
+        "depth_mm": 27.53096215213363,
+        "lateral_mm": 0.8240040064565484,
+        "axis_deg": 3.484162521808967,
+        "roll_deg": 0.07870852191868605
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2423997795882038
+    },
+    {
+      "id": "1c557efb",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 39.02,
+        "depth_mm": 26.549415943009887,
+        "lateral_mm": 0.765805112377241,
+        "axis_deg": 3.2166179848608625,
+        "roll_deg": 0.9912044870045336
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.14653133846047273
+    },
+    {
+      "id": "1ecdc303",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 35.58,
+        "depth_mm": 27.543847503386615,
+        "lateral_mm": 0.765766835634463,
+        "axis_deg": 3.756190994506432,
+        "roll_deg": 2.1785049802907914
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.20587228279542416
+    },
+    {
+      "id": "2533b530",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 33.4,
+        "depth_mm": 27.52347587907121,
+        "lateral_mm": 1.2561658312342774,
+        "axis_deg": 5.149597336143437,
+        "roll_deg": 3.8218947736423385
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2158057653820118
+    },
+    {
+      "id": "25c734ab",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 30.36,
+        "depth_mm": 27.516791491338303,
+        "lateral_mm": 0.7734598314104755,
+        "axis_deg": 3.2753131640419384,
+        "roll_deg": 1.124496240429959
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.22053758205223642
+    },
+    {
+      "id": "266766f9",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 48.22,
+        "depth_mm": 27.547667984540357,
+        "lateral_mm": 0.9569357838102021,
+        "axis_deg": 4.380560379438597,
+        "roll_deg": 2.815589482390678
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.24668349916670135
+    },
+    {
+      "id": "2820c854",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.0,
+        "depth_mm": 23.12893530324025,
+        "lateral_mm": 0.7184652638036296,
+        "axis_deg": 4.355818548437387,
+        "roll_deg": 4.7653860748622385
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.31768431832984834
+    },
+    {
+      "id": "2c97ff54",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 40.9,
+        "depth_mm": 27.513959055359113,
+        "lateral_mm": 0.7706507299975999,
+        "axis_deg": 3.3201666738059665,
+        "roll_deg": 0.7263691635980681
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.23380942549981248
+    },
+    {
+      "id": "2d90f518",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.46,
+        "depth_mm": 27.550064329054717,
+        "lateral_mm": 0.859551550426742,
+        "axis_deg": 3.3925878290629465,
+        "roll_deg": 0.8626393815354999
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.1794947514911268
+    },
+    {
+      "id": "2dda08c1",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 43.44,
+        "depth_mm": 27.567295611115675,
+        "lateral_mm": 0.5395215860650296,
+        "axis_deg": 2.0675609514715565,
+        "roll_deg": 0.8069353874551911
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.21389651556826353
+    },
+    {
+      "id": "300426e8",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 36.74,
+        "depth_mm": 27.7536448525124,
+        "lateral_mm": 11.382272553819814,
+        "axis_deg": 24.78159815409457,
+        "roll_deg": 12.559407715474578
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.0700893826733667
+    },
+    {
+      "id": "308ca5a1",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 35.26,
+        "depth_mm": 27.52153282503637,
+        "lateral_mm": 1.2565618593570007,
+        "axis_deg": 5.072454048523533,
+        "roll_deg": 3.868178997096055
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.06262578053533327
+    },
+    {
+      "id": "344c5301",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 36.76,
+        "depth_mm": 24.911679573859363,
+        "lateral_mm": 15.196705082349474,
+        "axis_deg": 7.292137300504118,
+        "roll_deg": 27.83677323634461
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.14550232803266142
+    },
+    {
+      "id": "4398056a",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 32.28,
+        "depth_mm": 25.63699019137904,
+        "lateral_mm": 1.0896824403240983,
+        "axis_deg": 3.589628396204949,
+        "roll_deg": 0.479371772159981
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.24762282628983756
+    },
+    {
+      "id": "43a6a287",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 50.64,
+        "depth_mm": 27.525083873432553,
+        "lateral_mm": 0.9594640877255346,
+        "axis_deg": 3.2134056649479956,
+        "roll_deg": 0.9314997765033567
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.1250215568623413
+    },
+    {
+      "id": "44f73d05",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 52.28,
+        "depth_mm": 26.882243510595725,
+        "lateral_mm": 1.2286542966852507,
+        "axis_deg": 5.1045957360992835,
+        "roll_deg": 3.9246276081220377
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.20404267469340964
+    },
+    {
+      "id": "4bc71371",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 35.86,
+        "depth_mm": 27.529092998953782,
+        "lateral_mm": 0.6592265813309699,
+        "axis_deg": 0.9864992455365656,
+        "roll_deg": 0.9957898113022015
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.14278807292377224
+    },
+    {
+      "id": "54b347e4",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 36.02,
+        "depth_mm": 27.516893051279393,
+        "lateral_mm": 0.4130634320010352,
+        "axis_deg": 2.186323757381286,
+        "roll_deg": 1.452227354847308
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.14187792626226858
+    },
+    {
+      "id": "558300dd",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 43.64,
+        "depth_mm": 26.354132361821538,
+        "lateral_mm": 13.815167696160746,
+        "axis_deg": 6.639033337448415,
+        "roll_deg": 3.5435359166893208
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.17025962856155594
+    },
+    {
+      "id": "580e4155",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 37.06,
+        "depth_mm": 27.518140513847186,
+        "lateral_mm": 0.7036970496469058,
+        "axis_deg": 2.755446165771089,
+        "roll_deg": 0.9370388765170511
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2580567487057879
+    },
+    {
+      "id": "58c48b65",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 33.44,
+        "depth_mm": 24.47482727342699,
+        "lateral_mm": 14.236907507671637,
+        "axis_deg": 10.377252041488939,
+        "roll_deg": 10.845511886442962
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.14531177080711472
+    },
+    {
+      "id": "59168f18",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 34.28,
+        "depth_mm": 21.303770956124698,
+        "lateral_mm": 21.007082234775062,
+        "axis_deg": 27.645650215115015,
+        "roll_deg": 10.056491964162644
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.20114597675250973
+    },
+    {
+      "id": "6119bdf0",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.52,
+        "depth_mm": 27.108966600693513,
+        "lateral_mm": 1.2152940558550531,
+        "axis_deg": 5.096585092997689,
+        "roll_deg": 4.1213744584263345
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2364882777478257
+    },
+    {
+      "id": "6650a6e1",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 43.06,
+        "depth_mm": 26.913436034883304,
+        "lateral_mm": 1.1031103994072582,
+        "axis_deg": 4.317273894445516,
+        "roll_deg": 2.781296912080348
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.14592312928145165
+    },
+    {
+      "id": "6781d99f",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 37.96,
+        "depth_mm": 27.51555321553202,
+        "lateral_mm": 0.701633563067209,
+        "axis_deg": 2.0582264173623126,
+        "roll_deg": 1.5751419142406722
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.15161376514664948
+    },
+    {
+      "id": "683417bc",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 34.16,
+        "depth_mm": 23.927829922891483,
+        "lateral_mm": 17.88395086760312,
+        "axis_deg": 18.49384872229687,
+        "roll_deg": 10.147354523661189
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.3089573572101548
+    },
+    {
+      "id": "69f5b32a",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 40.38,
+        "depth_mm": 26.594773571300337,
+        "lateral_mm": 0.717327446920377,
+        "axis_deg": 3.4700454186130996,
+        "roll_deg": 1.7069729113026082
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.23401038055521517
+    },
+    {
+      "id": "6d46d6df",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 36.24,
+        "depth_mm": 27.517772062185855,
+        "lateral_mm": 1.1016081901619215,
+        "axis_deg": 4.526607169133123,
+        "roll_deg": 3.2683726770651558
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.10828733249214308
+    },
+    {
+      "id": "70f41135",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 33.0,
+        "depth_mm": 25.299673345882553,
+        "lateral_mm": 15.637153358962927,
+        "axis_deg": 9.881456995351375,
+        "roll_deg": 8.460067347477018
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.45725139205219106
+    },
+    {
+      "id": "7a2b58b6",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 35.1,
+        "depth_mm": 27.544037867332836,
+        "lateral_mm": 1.1447448082371172,
+        "axis_deg": 3.725549542527378,
+        "roll_deg": 3.7255097155098293
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.11711185026587348
+    },
+    {
+      "id": "7d50be33",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.36,
+        "depth_mm": 26.42978337254697,
+        "lateral_mm": 0.732672157336514,
+        "axis_deg": 3.7366382254682486,
+        "roll_deg": 3.03833138879429
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.17555695086689835
+    },
+    {
+      "id": "88f321d0",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 30.9,
+        "depth_mm": 26.145436138605376,
+        "lateral_mm": 0.7592399292979269,
+        "axis_deg": 3.6016271893784157,
+        "roll_deg": 1.321149514109824
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.28288973107432513
+    },
+    {
+      "id": "8f72fd9c",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 43.46,
+        "depth_mm": 27.505889491511113,
+        "lateral_mm": 0.8813600151333566,
+        "axis_deg": 3.5280785344144583,
+        "roll_deg": 1.4592142531411798
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.16117365057538424
+    },
+    {
+      "id": "903981b6",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 44.76,
+        "depth_mm": 27.527933818745346,
+        "lateral_mm": 0.2511777148240537,
+        "axis_deg": 1.3545373552637043,
+        "roll_deg": 6.926096663286633
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.08178932149538667
+    },
+    {
+      "id": "922946a8",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.0,
+        "depth_mm": 11.410376505077117,
+        "lateral_mm": 0.6312279264706117,
+        "axis_deg": 0.8109541944377306,
+        "roll_deg": 14.573324811318255
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.37204522077765495
+    },
+    {
+      "id": "955d5bd4",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 45.62,
+        "depth_mm": 27.115459867309916,
+        "lateral_mm": 12.785641374251298,
+        "axis_deg": 14.7440315305108,
+        "roll_deg": 33.73619074347177
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.021301744769176283
+    },
+    {
+      "id": "98519817",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.56,
+        "depth_mm": 25.449661918280874,
+        "lateral_mm": 0.9896546708689918,
+        "axis_deg": 1.7413565147124486,
+        "roll_deg": 0.5847475358572175
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2630537711707035
+    },
+    {
+      "id": "9964fcc9",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.2,
+        "depth_mm": 25.364211317923512,
+        "lateral_mm": 15.607246241917348,
+        "axis_deg": 4.73129395637794,
+        "roll_deg": 44.017910818833805
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.18074113538357311
+    },
+    {
+      "id": "9b17aa63",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.4,
+        "depth_mm": 27.514170214944347,
+        "lateral_mm": 1.1493366536040732,
+        "axis_deg": 3.7201333948694684,
+        "roll_deg": 3.5648562543564313
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.21186040318539748
+    },
+    {
+      "id": "9b1f685e",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 34.32,
+        "depth_mm": 27.497831556103595,
+        "lateral_mm": 0.964221598356043,
+        "axis_deg": 4.399247207842471,
+        "roll_deg": 2.837295910108993
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.24559390426323666
+    },
+    {
+      "id": "9ee7ace7",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 34.48,
+        "depth_mm": 27.544857081234877,
+        "lateral_mm": 0.7842080420866326,
+        "axis_deg": 2.669689426802206,
+        "roll_deg": 0.6596025107189448
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2130687013506208
+    },
+    {
+      "id": "a2542280",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 50.08,
+        "depth_mm": 26.701657515861193,
+        "lateral_mm": 13.505793007811377,
+        "axis_deg": 3.6778687713173746,
+        "roll_deg": 8.506486455027392
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.08885617576639712
+    },
+    {
+      "id": "a3be3afa",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 40.56,
+        "depth_mm": 27.534598526871605,
+        "lateral_mm": 1.1365602458488933,
+        "axis_deg": 3.4425740044238995,
+        "roll_deg": 0.9309311242935443
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.13013747197628878
+    },
+    {
+      "id": "a6dbfd83",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 43.92,
+        "depth_mm": 27.579442542610266,
+        "lateral_mm": 0.7875787719865291,
+        "axis_deg": 3.5319244818312066,
+        "roll_deg": 1.5930447514272075
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.23222838658480033
+    },
+    {
+      "id": "a767c1eb",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.56,
+        "depth_mm": 26.515669713682506,
+        "lateral_mm": 12.551545708827142,
+        "axis_deg": 8.725527295064781,
+        "roll_deg": 42.81153689758612
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.21710727296012786
+    },
+    {
+      "id": "a84314f2",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.48,
+        "depth_mm": 27.51967071607855,
+        "lateral_mm": 0.6538918778196093,
+        "axis_deg": 1.180208485557125,
+        "roll_deg": 0.8290291389921722
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.09734948661289088
+    },
+    {
+      "id": "a99fe93c",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 45.72,
+        "depth_mm": 24.29771709114997,
+        "lateral_mm": 14.603706459401282,
+        "axis_deg": 9.86650035340629,
+        "roll_deg": 6.876153965005242
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.17782973854919976
+    },
+    {
+      "id": "af7e2223",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.74,
+        "depth_mm": 25.588129582101395,
+        "lateral_mm": 0.8655613792536563,
+        "axis_deg": 3.983772908193114,
+        "roll_deg": 1.122879122971492
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.25053130724766887
+    },
+    {
+      "id": "b2d8de54",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 46.42,
+        "depth_mm": 27.597712594930098,
+        "lateral_mm": 0.8025236601410073,
+        "axis_deg": 3.6466047794932335,
+        "roll_deg": 1.433733734500364
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.25019398912273977
+    },
+    {
+      "id": "b557f46e",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 35.9,
+        "depth_mm": 27.600849497366738,
+        "lateral_mm": 0.6863448331016423,
+        "axis_deg": 0.476816316794782,
+        "roll_deg": 0.48600826452542184
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.13169175863853824
+    },
+    {
+      "id": "b5dd40a4",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 25.88,
+        "depth_mm": -23.757419730921384,
+        "lateral_mm": 17.656739500401983,
+        "axis_deg": 18.240912849062934,
+        "roll_deg": 3.6245092360181115
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.0
+    },
+    {
+      "id": "b7586d96",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.64,
+        "depth_mm": 20.407029797035495,
+        "lateral_mm": 17.824089135635678,
+        "axis_deg": 16.21996655363094,
+        "roll_deg": 20.768373199458388
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.10236164824338069
+    },
+    {
+      "id": "b886eb35",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 33.94,
+        "depth_mm": 27.58539969330529,
+        "lateral_mm": 1.1520178402602355,
+        "axis_deg": 3.52456775686821,
+        "roll_deg": 0.15768196645985544
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.23769397232915834
+    },
+    {
+      "id": "bad8aae1",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 37.12,
+        "depth_mm": 25.744813482874925,
+        "lateral_mm": 1.0984062147874472,
+        "axis_deg": 3.495774577893748,
+        "roll_deg": 1.8629037120628908
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.15881084503293458
+    },
+    {
+      "id": "bdd4d533",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.3,
+        "depth_mm": 11.811968473281762,
+        "lateral_mm": 0.8608121257316592,
+        "axis_deg": 3.923119651703739,
+        "roll_deg": 12.825825906841148
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.3465437980172078
+    },
+    {
+      "id": "c50ccbcc",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 39.52,
+        "depth_mm": 26.909187786899178,
+        "lateral_mm": 13.169959241663888,
+        "axis_deg": 6.002877052826673,
+        "roll_deg": 3.231250415801179
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.18757387359003344
+    },
+    {
+      "id": "c975e2cd",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.62,
+        "depth_mm": 27.55202842984496,
+        "lateral_mm": 0.8652016443080459,
+        "axis_deg": 1.1417504836432986,
+        "roll_deg": 1.105474248934588
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.1770778256487722
+    },
+    {
+      "id": "ce73cfad",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 36.6,
+        "depth_mm": 27.520682420765887,
+        "lateral_mm": 0.80098919255827,
+        "axis_deg": 3.4237049384994984,
+        "roll_deg": 0.5343056243803963
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2031685918926191
+    },
+    {
+      "id": "d05a0f57",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.84,
+        "depth_mm": 27.54783687763614,
+        "lateral_mm": 1.1880050184540407,
+        "axis_deg": 4.628500743526787,
+        "roll_deg": 3.287943084786756
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2570338724824128
+    },
+    {
+      "id": "d0e31f7c",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.54,
+        "depth_mm": 27.513769974322134,
+        "lateral_mm": 1.1876667957590252,
+        "axis_deg": 4.406401612171926,
+        "roll_deg": 3.043356173324802
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.16805753772518772
+    },
+    {
+      "id": "d23765c0",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.26,
+        "depth_mm": 25.927231340206703,
+        "lateral_mm": 1.2623988302265783,
+        "axis_deg": 5.390028368872167,
+        "roll_deg": 4.0436225258589245
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2932621811416582
+    },
+    {
+      "id": "d790b154",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 37.72,
+        "depth_mm": 27.50921488286447,
+        "lateral_mm": 0.7620973650272613,
+        "axis_deg": 3.726199819778115,
+        "roll_deg": 2.0046493445995752
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.16906979788393622
+    },
+    {
+      "id": "d80a986d",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.8,
+        "depth_mm": 25.14382159828483,
+        "lateral_mm": 14.686495595023018,
+        "axis_deg": 8.652368739603052,
+        "roll_deg": 11.954240492727108
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.1800599977755245
+    },
+    {
+      "id": "d86fa99a",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 39.08,
+        "depth_mm": 26.05592680640036,
+        "lateral_mm": 14.84227597592637,
+        "axis_deg": 8.80562026723942,
+        "roll_deg": 9.884514713311432
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.3973641348331919
+    },
+    {
+      "id": "db35f573",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 44.44,
+        "depth_mm": 27.522352038802502,
+        "lateral_mm": 0.9594029969140238,
+        "axis_deg": 3.6472451469270513,
+        "roll_deg": 1.5622487346891543
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.19713281460099694
+    },
+    {
+      "id": "ddbd0479",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 37.74,
+        "depth_mm": 27.51724124306319,
+        "lateral_mm": 0.9983670559233623,
+        "axis_deg": 3.965876311360081,
+        "roll_deg": 2.4407709283080967
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.23593126609769227
+    },
+    {
+      "id": "e3f2c7a1",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 49.74,
+        "depth_mm": 27.532570823849174,
+        "lateral_mm": 0.7457544726568011,
+        "axis_deg": 1.5891238750034629,
+        "roll_deg": 0.42099894268770405
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.14823250048250514
+    },
+    {
+      "id": "e4c18e21",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 36.62,
+        "depth_mm": 27.50363750147027,
+        "lateral_mm": 1.0192245658444063,
+        "axis_deg": 3.931069226725009,
+        "roll_deg": 2.578047100110609
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2132764777151566
+    },
+    {
+      "id": "e506980f",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 43.52,
+        "depth_mm": 23.992615231185606,
+        "lateral_mm": 17.926809818258675,
+        "axis_deg": 12.985215184568865,
+        "roll_deg": 36.59115803502035
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.1526832626512699
+    },
+    {
+      "id": "e50c274c",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 38.06,
+        "depth_mm": 26.429977818757965,
+        "lateral_mm": 14.118874793954625,
+        "axis_deg": 3.3699763892101906,
+        "roll_deg": 10.590183113526473
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.3273071671240444
+    },
+    {
+      "id": "f0d0d43c",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 28.72,
+        "depth_mm": 27.802852772747688,
+        "lateral_mm": 10.543702809453038,
+        "axis_deg": 1.7757147702722562,
+        "roll_deg": 1.6336810573119607
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.3909546714041035
+    },
+    {
+      "id": "f9053f8e",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 42.32,
+        "depth_mm": 12.757772074806361,
+        "lateral_mm": 0.5514125625909629,
+        "axis_deg": 5.516282359394483,
+        "roll_deg": 9.164952126423428
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.34726864266868684
+    },
+    {
+      "id": "f9b63fe4",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 46.34,
+        "depth_mm": 27.511335906647076,
+        "lateral_mm": 0.8023378649778768,
+        "axis_deg": 1.6215028585256257,
+        "roll_deg": 0.6906712972493827
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.18174777238428055
+    },
+    {
+      "id": "fdaa829a",
+      "error": null,
+      "seated": false,
+      "unlocked": false,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 41.8,
+        "depth_mm": 23.89034001740224,
+        "lateral_mm": 16.63518931364564,
+        "axis_deg": 13.39759248308599,
+        "roll_deg": 6.877272951763762
+      },
+      "raw_seated": false,
+      "penetration_mm": 0.16494463505128037
+    },
+    {
+      "id": "ff8f43cc",
+      "error": null,
+      "seated": true,
+      "unlocked": true,
+      "diagnostic": false,
+      "deepest_closed": {
+        "t": 45.62,
+        "depth_mm": 25.42902834839933,
+        "lateral_mm": 0.8365894940671923,
+        "axis_deg": 3.7835821161186933,
+        "roll_deg": 1.1619317058069254
+      },
+      "released_at_seating": false,
+      "raw_seated": true,
+      "penetration_mm": 0.2710402703036503
+    }
+  ]
+}

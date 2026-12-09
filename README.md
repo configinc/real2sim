@@ -103,3 +103,5 @@ python tools/fit_response.py --manifest environments/lge-demo-padlock/manifest.j
 ```
 
 This verifies source manifest hashes and produces a candidate FIR model with the recorded five-fold split. It does not overwrite an installed environment. A changed response requires a new environment version and validation. See [release validation](docs/validation.md) for completed checks and their limits.
+
+Cabinet-clearance revision study: [80-episode paired regression results](validation/cabinet-clearance-2026-12-09/README.md). All three candidates regressed; environment 0.1.0 remains the release.
