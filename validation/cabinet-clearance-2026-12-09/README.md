@@ -28,3 +28,9 @@ The evidence is consistent with changed cabinet contact changing the subsequent 
 `tools/revise_cabinet.py SOURCE OUTPUT --version 0.1.1-rc.1 --offset-mm 6` derives a hash-verified candidate from the immutable 0.1.0 source bundle; only its scene and manifest change. Use another new output/version for another offset. The packaged 6 mm geometry was compared against the research replay scene; body/geom positions, sizes, joints, qpos0 and friction matched. Its native build and state-only smoke passed. This does **not** qualify it for release.
 
 On the original research host, use the pinned `replay_variant_batch.py` with the manifest's scene/list/key-cam/hang-file/servo, `--arm-stiff 4 --engage-depth-mm 23 --axial-slide`, and the pinned KINCAL_FILE/CAMCAL_DIR. Run `replay_insertion_summary.py RUNS --out SCORE.json`, then `tools/compare_replay_scores.py BASELINE_SCORE CANDIDATE_SCORE OUTPUT.json`. Raw state logs remain under `/home/doyeol/rsr/gap/cabinet_revision/`; large logs are not committed.
+
+## Subsequent adoption: 0.1.1
+
+After reviewing the regression, the user explicitly prioritized reducing excessive left-hand cabinet contact over preserving replay success. The previously rejected 6 mm candidate is therefore adopted as environment 0.1.1, with its measured 51/80 outcome disclosed. The table above records the original non-regression decision, not the current release selection. Physics/scoring were not changed again after the 80-episode evaluation.
+
+In the prior 02dbc125 grasp diagnostic (11–13 s), maximum cabinet normal force decreased from 72.54 N to 21.32 N; maximum wrist force from 85.39 N to 24.07 N; opening at 12 s from 0.723 to 0.498 (real: 0.480). These are one-episode diagnostic measurements, not 80-episode force statistics. Contact remains enabled and is not eliminated. See `grasp-contact-diagnostic.json`. No new dataset generation or training is included in this release.

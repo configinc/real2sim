@@ -1,0 +1,15 @@
+{
+  "environment": "lge-demo-padlock",
+  "version": "0.1.1",
+  "status": "internal-preview",
+  "bundle_uri": "s3://configinc-praxis/action-model/doyeol/real2sim/environments/lge-demo-padlock/0.1.1/lge-demo-padlock-0.1.1.tar.gz",
+  "sha256": "38c2ac964874d063d14390a46fff5db4854eb80660b2a768bdb3de9d877df35e",
+  "bytes": 20965655,
+  "python_tested": "3.12",
+  "mujoco": "3.12.0",
+  "native_build_required": true,
+  "replay_successes": 51,
+  "replay_trials": 80,
+  "selection": "User accepted lower replay success to prioritize reduced left-hand cabinet contact.",
+  "validation": "validation/cabinet-clearance-2026-12-09/README.md"
+}

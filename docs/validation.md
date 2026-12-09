@@ -1,3 +1,5 @@
+Current release: [0.1.1 cabinet-contact revision](cabinet-release-0.1.1.md). The following records the original 0.1.0 migration.
+
 # Validation — 0.1.0 internal preview
 
 Checked on devbox Linux / Python 3.12 / MuJoCo 3.12.0, 2026-12-09.

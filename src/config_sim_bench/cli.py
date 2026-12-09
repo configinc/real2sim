@@ -17,7 +17,7 @@ def main():
         c=sub.add_parser(name);c.add_argument('bundle',type=Path)
     c=sub.add_parser('install');c.add_argument('archive',type=Path);c.add_argument('--sha256',required=True)
     for name in ('inspect','smoke','evaluate'):
-        c=sub.add_parser(name);c.add_argument('environment');c.add_argument('--version',default='0.1.0')
+        c=sub.add_parser(name);c.add_argument('environment');c.add_argument('--version',default='0.1.1')
         if name!='inspect':
             c.add_argument('--images',action='store_true');c.add_argument('--output',type=Path)
         if name=='smoke':c.add_argument('--seconds',type=float,default=.4)

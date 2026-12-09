@@ -1,8 +1,8 @@
 """Config's versioned, demonstration-derived simulator benchmark interface."""
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 from .registry import environments, register
 
-def make(env_id, *, version='0.1.0', **kwargs):
+def make(env_id, *, version='0.1.1', **kwargs):
     from .registry import resolve
     import importlib
     root,spec=resolve(env_id,version)

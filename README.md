@@ -1,6 +1,6 @@
 # Real2Sim
 
-Internal, versioned robot benchmarks built from real demonstrations. The first environment is **`lge-demo-padlock@0.1.0`**: the retained23 MuJoCo twin of Vega `vega-1p-7` unlocking the LGE demo padlock.
+Internal, versioned robot benchmarks built from real demonstrations. The first environment is **`lge-demo-padlock@0.1.1`**: the retained23 MuJoCo twin of Vega `vega-1p-7` unlocking the LGE demo padlock.
 
 [한국어](README.ko.md) · [Environment contract](docs/environment-contract.md) · [Adding environments](docs/adding-environments.md)
 
@@ -13,8 +13,8 @@ Linux, Python 3.12, a C++20 compiler, and OpenGL/EGL (RGB only). State-only smok
 ```bash
 pip install -e '.[dev]'
 # Local exported bundle; a colleague can instead use the verified archive below.
-python tools/build_native.py build/lge-demo-padlock-0.1.0
-simbench register build/lge-demo-padlock-0.1.0
+python tools/build_native.py build/lge-demo-padlock-0.1.1
+simbench register build/lge-demo-padlock-0.1.1
 simbench list
 simbench inspect lge-demo-padlock
 simbench smoke lge-demo-padlock --output results/smoke.json
@@ -24,7 +24,7 @@ MUJOCO_GL=egl simbench smoke lge-demo-padlock --images
 Portable distribution (archive and SHA-256 are produced by `tools/pack_bundle.py`):
 
 ```bash
-simbench install lge-demo-padlock-0.1.0.tar.gz --sha256 <trusted-release-sha256>
+simbench install lge-demo-padlock-0.1.1.tar.gz --sha256 <trusted-release-sha256>
 # install prints BUNDLE; compile for this machine before making the environment:
 python BUNDLE/bootstrap/build_native.py BUNDLE
 ```
@@ -37,7 +37,7 @@ from config_sim_bench.cli import hold_action
 
 # Multiprocessing spawn: put application entry points behind this guard.
 if __name__ == "__main__":
-    with bench.make("lge-demo-padlock", version="0.1.0", images=False) as env:
+    with bench.make("lge-demo-padlock", version="0.1.1", images=False) as env:
         obs, info = env.reset(seed=0, options={"episode_id": "02801f02"})
         obs, reward, terminated, truncated, info = env.step(hold_action(obs))
 ```
@@ -60,7 +60,7 @@ Results include environment/version, manifest and dynamics hashes, policy entry 
 
 The identified component is **robot command-to-motion response**, not complete rigid-body system identification: native Controller 2-5 at 1 kHz, device reference at 500 Hz, fitted per-joint FIR, and MuJoCo drive/contact dynamics. The benchmark uses `h_all`. The five cross-fit models are preserved for replay validation. The 20 policy test starts are excluded from the generated policy training data, but **are included in dynamics fitting**; this is not an unseen-dynamics generalization split.
 
-This is an internal preview. It preserves the adopted 23 mm functional lock model, 5° axial retention, 1 mm withdrawal hysteresis and temporary pickup weld. Historical unchanged-command replay is 54/80. Neither this release nor the 71/71 alignment oracle proves a physically exact twin. Complete camera/geometry fitting episode subsets still need a lineage audit; the manifest states this gap. The migration tests cover short-run parity and packaging, not a fresh 80-episode requalification.
+This is an internal preview. It preserves the adopted 23 mm functional lock model, 5° axial retention, 1 mm withdrawal hysteresis and temporary pickup weld. Unchanged-command replay is 51/80 for 0.1.1 versus 54/80 for 0.1.0. The cabinet is 6 mm farther back; initial lock/hasp poses remain fixed. Reduced cabinet contact was explicitly prioritized over replay non-regression. Neither this release nor the 71/71 alignment oracle proves a physically exact twin. Complete camera/geometry fitting episode subsets still need a lineage audit; the manifest states this gap. The cabinet revision was evaluated on all 80 unchanged-command replays; see the paired results below.
 
 ## Install the published internal preview
 
@@ -73,9 +73,9 @@ python -m venv .venv
 source .venv/bin/activate
 pip install '.[dev]'
 mkdir -p dist
-aws s3 cp s3://configinc-praxis/action-model/doyeol/real2sim/environments/lge-demo-padlock/0.1.0/lge-demo-padlock-0.1.0.tar.gz dist/
-simbench install dist/lge-demo-padlock-0.1.0.tar.gz --sha256 46c9f7b2233264442f85d0f18843184a5fd06e3f7c77ada729eadda54e047edf
-python ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.0/bootstrap/build_native.py ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.0
+aws s3 cp s3://configinc-praxis/action-model/doyeol/real2sim/environments/lge-demo-padlock/0.1.1/lge-demo-padlock-0.1.1.tar.gz dist/
+simbench install dist/lge-demo-padlock-0.1.1.tar.gz --sha256 38c2ac964874d063d14390a46fff5db4854eb80660b2a768bdb3de9d877df35e
+python ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.1/bootstrap/build_native.py ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.1
 simbench smoke lge-demo-padlock
 ```
 
@@ -84,10 +84,11 @@ simbench smoke lge-demo-padlock
 ```bash
 pytest -q
 python tools/export_padlock.py --research-root /path/to/research-twin --output build/lge-demo-padlock-0.1.0
-python tools/build_native.py build/lge-demo-padlock-0.1.0
-python tools/pack_bundle.py build/lge-demo-padlock-0.1.0 dist/lge-demo-padlock-0.1.0.tar.gz
+python tools/revise_cabinet.py build/lge-demo-padlock-0.1.0 build/lge-demo-padlock-0.1.1 --version 0.1.1 --offset-mm 6
+python tools/build_native.py build/lge-demo-padlock-0.1.1
+python tools/pack_bundle.py build/lge-demo-padlock-0.1.1 dist/lge-demo-padlock-0.1.1.tar.gz
 # Dockerfile is supplied for a self-contained CPU/OSMesa runtime; build it with the exported bundle present.
-docker build -t config-sim-bench:lge-demo-padlock-0.1.0 .
+docker build -t config-sim-bench:lge-demo-padlock-0.1.1 .
 ```
 
 Do not edit a published environment's assets, dynamics, scoring or timing under the same version. Create a new version and re-run regression evaluation. `tools/export_padlock.py` is a migration utility, not a runtime dependency. Large meshes/controller sources live in release bundles, while lightweight manifests, runtime, tests and docs live in Git. No cloud credentials go into the image or archive.
@@ -104,4 +105,4 @@ python tools/fit_response.py --manifest environments/lge-demo-padlock/manifest.j
 
 This verifies source manifest hashes and produces a candidate FIR model with the recorded five-fold split. It does not overwrite an installed environment. A changed response requires a new environment version and validation. See [release validation](docs/validation.md) for completed checks and their limits.
 
-Cabinet-clearance revision study: [80-episode paired regression results](validation/cabinet-clearance-2026-12-09/README.md). All three candidates regressed; environment 0.1.0 remains the release.
+Cabinet-clearance revision study: [80-episode paired regression results](validation/cabinet-clearance-2026-12-09/README.md). All three candidates regressed. The user subsequently selected the 6 mm candidate as 0.1.1 to reduce excessive cabinet contact. Explicit version 0.1.0 remains available.

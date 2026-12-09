@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lge-demo-padlock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "backend": "mujoco",
   "mujoco_version": "3.12.0",
   "runtime": "config_sim_bench.padlock:PadlockEnv",
@@ -1639,5 +1639,23 @@
     "Historical command replay: 54/80; alignment oracle 71/71 is not a benchmark score.",
     "Complete camera/geometry calibration fitting episode subsets are not yet fully audited."
   ],
-  "release_status": "internal-preview"
+  "release_status": "internal-preview",
+  "geometry_revision": {
+    "name": "cabinet-back-6mm",
+    "parent_version": "0.1.0",
+    "parent_manifest_sha256": "e35d73f5fa954a11dbab4e6fdc46b5625df2f1e637665e89275ba15aaf673a84",
+    "parent_file_lock_sha256": "d4a4f6459fc89b7a9dbcf73d05aa6a4b8e27f52ab622c0d53a4479b76198ce25",
+    "cabinet_translation_world_m": [
+      0.006,
+      0,
+      0
+    ],
+    "front_texture_translation_world_m": [
+      0.006,
+      0,
+      0
+    ],
+    "lock_and_hasp_placement_changed": false,
+    "basis": "Reduce excessive left-gripper cabinet contact; calibrated hypothesis, not a physical measurement."
+  }
 }

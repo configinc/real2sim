@@ -1,0 +1,67 @@
+{
+  "episode": "02dbc125",
+  "window_s": [
+    11,
+    13
+  ],
+  "real_wrist_force_max_N": 13.079106215550135,
+  "real_opening_at_12": 0.48,
+  "variants": [
+    {
+      "variant": "baseline",
+      "diagnostic_only": true,
+      "wrist_force_max_N": 85.3868492633155,
+      "cabinet_normal_max_N": 72.53694374720882,
+      "cabinet_penetration_max_mm": 0.529674300983741,
+      "opening_at_12": 0.7229384781738795,
+      "head_z_range_mm": 0.5408845888557057,
+      "head_x_range_mm": 5.0482109189601205
+    },
+    {
+      "variant": "no_cabinet_contact",
+      "diagnostic_only": true,
+      "wrist_force_max_N": 24.13337546112922,
+      "cabinet_normal_max_N": 0.0,
+      "cabinet_penetration_max_mm": 0.0,
+      "opening_at_12": 0.4984439730413248,
+      "head_z_range_mm": 0.11492977160787454,
+      "head_x_range_mm": 0.856769226950091
+    },
+    {
+      "variant": "back2",
+      "diagnostic_only": true,
+      "wrist_force_max_N": 83.01241066888451,
+      "cabinet_normal_max_N": 68.61790275802393,
+      "cabinet_penetration_max_mm": 0.5141660935474816,
+      "opening_at_12": 0.6095156808150088,
+      "head_z_range_mm": 0.5201806567280975,
+      "head_x_range_mm": 4.844435671261367
+    },
+    {
+      "variant": "back4",
+      "diagnostic_only": true,
+      "wrist_force_max_N": 60.677187058616575,
+      "cabinet_normal_max_N": 48.81521091922919,
+      "cabinet_penetration_max_mm": 0.41503110224827644,
+      "opening_at_12": 0.5080651563378842,
+      "head_z_range_mm": 0.3385332922394291,
+      "head_x_range_mm": 3.1602834786394127
+    },
+    {
+      "variant": "back6",
+      "diagnostic_only": true,
+      "wrist_force_max_N": 24.06970544413795,
+      "cabinet_normal_max_N": 21.320244054259746,
+      "cabinet_penetration_max_mm": 0.12823160829112312,
+      "opening_at_12": 0.4978712201419738,
+      "head_z_range_mm": 0.14766545112299134,
+      "head_x_range_mm": 1.272841301340595
+    }
+  ],
+  "cabinet_depth_source": "default lock-centre-to-face gap 12.5 mm; no episode-specific cab_face entry",
+  "calibrated_episode_count": 7,
+  "total_episode_count": 80,
+  "production_change": false,
+  "previous_overlap_correction": "Prior 1.9 mm omitted apply_hang; correctly placed baseline overlap is 0.530 mm",
+  "conclusion": "Cabinet-fingertip collision causes excessive contact force and delayed gripper closure. Placement/shape calibration remains unresolved; do not infer a measured 6 mm correction from the diagnostic."
+}

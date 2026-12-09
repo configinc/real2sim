@@ -1,0 +1,1643 @@
+{
+  "schema_version": 1,
+  "id": "lge-demo-padlock",
+  "version": "0.1.0",
+  "backend": "mujoco",
+  "mujoco_version": "3.12.0",
+  "runtime": "config_sim_bench.padlock:PadlockEnv",
+  "robot": {
+    "family": "vega-1-pro",
+    "unit": "vega-1p-7",
+    "gripper": "bilateral Robotiq 2F-85",
+    "controller_commit": "3d96aa0559e4aedf55882c89034c2df3565b989e",
+    "controller_profile": "custom_trajectory_target_v1/production_stop_point_open",
+    "controller_rate_hz": 1000,
+    "device_rate_hz": 500
+  },
+  "dynamics": {
+    "method": "trajectory-identified per-joint FIR plus native controller and MuJoCo position drive",
+    "artifact": "environment/servo.json",
+    "sha256": "a84ec99a9fc4ff2f786bf34804c12c51f77d9f62a7dc6f78202afb7af57830bd",
+    "input_channel": "vega/desired_position",
+    "target_channel": "vega/measured_position",
+    "fit_episode_ids": [
+      "02801f02",
+      "02dbc125",
+      "0596f2b2",
+      "0af73e38",
+      "0f23b104",
+      "16cecbe0",
+      "1c557efb",
+      "1ecdc303",
+      "2533b530",
+      "25c734ab",
+      "266766f9",
+      "2820c854",
+      "2c97ff54",
+      "2d90f518",
+      "2dda08c1",
+      "300426e8",
+      "308ca5a1",
+      "344c5301",
+      "4398056a",
+      "43a6a287",
+      "44f73d05",
+      "4bc71371",
+      "54b347e4",
+      "558300dd",
+      "580e4155",
+      "58c48b65",
+      "59168f18",
+      "6119bdf0",
+      "6650a6e1",
+      "6781d99f",
+      "683417bc",
+      "69f5b32a",
+      "6d46d6df",
+      "70f41135",
+      "7a2b58b6",
+      "7d50be33",
+      "88f321d0",
+      "8f72fd9c",
+      "903981b6",
+      "922946a8",
+      "955d5bd4",
+      "98519817",
+      "9964fcc9",
+      "9b17aa63",
+      "9b1f685e",
+      "9ee7ace7",
+      "a2542280",
+      "a3be3afa",
+      "a6dbfd83",
+      "a767c1eb",
+      "a84314f2",
+      "a99fe93c",
+      "af7e2223",
+      "b2d8de54",
+      "b557f46e",
+      "b5dd40a4",
+      "b7586d96",
+      "b886eb35",
+      "bad8aae1",
+      "bdd4d533",
+      "c50ccbcc",
+      "c975e2cd",
+      "ce73cfad",
+      "d05a0f57",
+      "d0e31f7c",
+      "d23765c0",
+      "d790b154",
+      "d80a986d",
+      "d86fa99a",
+      "db35f573",
+      "ddbd0479",
+      "e3f2c7a1",
+      "e4c18e21",
+      "e506980f",
+      "e50c274c",
+      "f0d0d43c",
+      "f9053f8e",
+      "f9b63fe4",
+      "fdaa829a",
+      "ff8f43cc"
+    ],
+    "validation": "five-fold episode cross-validation",
+    "policy_mode": "h_all",
+    "replay_mode": "h[fold[episode]]",
+    "arm_stiffness_multiplier": 4,
+    "identifies_full_rigid_body_dynamics": false,
+    "fitting_recipe": {
+      "lag_seconds": "0..0.30 every .01; .35..1.5 every .05",
+      "sample_interval_s": 0.03,
+      "free_space_wrench_threshold_N": 8,
+      "ridge": 1e-06,
+      "fold_seed": 0,
+      "historical_fitter_sha256": "2180d3bf4fcb7d9cca6b200ce1d264276a2b7aada3062d50165310225e0a4d86",
+      "refit_tool": "tools/fit_response.py"
+    }
+  },
+  "task": {
+    "instruction": "This is for unlocking the lock",
+    "revision": "retained23",
+    "gate": {
+      "depth_mm": 23,
+      "lat_mm": 4,
+      "ax_deg": 20,
+      "slot_deg": 20,
+      "axial_slide": true
+    },
+    "pickup_weld": true,
+    "success": "valid seating, both hands closed, cylinder unlock, on hasp, finite, no pose rejection, preseat penetration <0.5 mm"
+  },
+  "protocol": {
+    "control_hz": 10,
+    "compute_latency_s": 0.095,
+    "delivery_margin_ms": 80,
+    "frame_lag_s": 0.03,
+    "max_episode_s": 180,
+    "action": "absolute base-frame left xyz/quat_xyzw/opening + right xyz/quat_xyzw/opening",
+    "action_dim": 16,
+    "quaternion_order": "xyzw",
+    "opening_range": [
+      0,
+      1
+    ],
+    "initial_state_ids": [
+      "02801f02",
+      "02dbc125",
+      "0596f2b2",
+      "0af73e38",
+      "0f23b104",
+      "16cecbe0",
+      "1c557efb",
+      "1ecdc303",
+      "2533b530",
+      "25c734ab",
+      "266766f9",
+      "2820c854",
+      "2c97ff54",
+      "2d90f518",
+      "2dda08c1",
+      "300426e8",
+      "308ca5a1",
+      "344c5301",
+      "4398056a",
+      "43a6a287",
+      "44f73d05",
+      "4bc71371",
+      "54b347e4",
+      "558300dd",
+      "580e4155",
+      "58c48b65",
+      "59168f18",
+      "6119bdf0",
+      "6650a6e1",
+      "6781d99f",
+      "683417bc",
+      "69f5b32a",
+      "6d46d6df",
+      "70f41135",
+      "7a2b58b6",
+      "7d50be33",
+      "88f321d0",
+      "8f72fd9c",
+      "903981b6",
+      "922946a8",
+      "955d5bd4",
+      "98519817",
+      "9964fcc9",
+      "9b17aa63",
+      "9b1f685e",
+      "9ee7ace7",
+      "a2542280",
+      "a3be3afa",
+      "a6dbfd83",
+      "a767c1eb",
+      "a84314f2",
+      "a99fe93c",
+      "af7e2223",
+      "b2d8de54",
+      "b557f46e",
+      "b5dd40a4",
+      "b7586d96",
+      "b886eb35",
+      "bad8aae1",
+      "bdd4d533",
+      "c50ccbcc",
+      "c975e2cd",
+      "ce73cfad",
+      "d05a0f57",
+      "d0e31f7c",
+      "d23765c0",
+      "d790b154",
+      "d80a986d",
+      "d86fa99a",
+      "db35f573",
+      "ddbd0479",
+      "e3f2c7a1",
+      "e4c18e21",
+      "e506980f",
+      "e50c274c",
+      "f0d0d43c",
+      "f9053f8e",
+      "f9b63fe4",
+      "fdaa829a",
+      "ff8f43cc"
+    ],
+    "evaluation_start_ids": [
+      "02801f02",
+      "0596f2b2",
+      "1c557efb",
+      "266766f9",
+      "2dda08c1",
+      "4398056a",
+      "54b347e4",
+      "59168f18",
+      "683417bc",
+      "7d50be33",
+      "922946a8",
+      "9b1f685e",
+      "a6dbfd83",
+      "af7e2223",
+      "b2d8de54",
+      "b886eb35",
+      "c975e2cd",
+      "d23765c0",
+      "ddbd0479",
+      "f0d0d43c"
+    ],
+    "dynamics_fit_overlaps_policy_evaluation": true
+  },
+  "demonstrations": [
+    {
+      "id": "02801f02",
+      "record_id": "02801f02-c010-40d3-b26d-3b7239fcc025-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/02801f02-c010-40d3-b26d-3b7239fcc025-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/02801f02-c010-40d3-b26d-3b7239fcc025",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/02801f02-c010-40d3-b26d-3b7239fcc025-t1",
+      "materialized_record_id": "02801f02-c010-40d3-b26d-3b7239fcc025-t1",
+      "source_record_sha256": "4db47e9f902f885db1534613d4a23ffc666bd7625363a45321a5862de5841722",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "02dbc125",
+      "record_id": "02dbc125-3c15-4712-bc29-5437c8216580-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/02dbc125-3c15-4712-bc29-5437c8216580-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/02dbc125-3c15-4712-bc29-5437c8216580",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/02dbc125-3c15-4712-bc29-5437c8216580-t1",
+      "materialized_record_id": "02dbc125-3c15-4712-bc29-5437c8216580-t1",
+      "source_record_sha256": "251d5eca120b721948464a391cd64dbff65b388e52bd144519d4d1cb39cf127f",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "0596f2b2",
+      "record_id": "0596f2b2-4e08-460e-9901-9df883a9c2da-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/0596f2b2-4e08-460e-9901-9df883a9c2da-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/0596f2b2-4e08-460e-9901-9df883a9c2da",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/0596f2b2-4e08-460e-9901-9df883a9c2da-t1",
+      "materialized_record_id": "0596f2b2-4e08-460e-9901-9df883a9c2da-t1",
+      "source_record_sha256": "b77cbf8b6d6ddb0cb0fb95c0a37ba6e5df04627e65b87a7b4eec51950c1a7fce",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "0af73e38",
+      "record_id": "0af73e38-5a50-4820-acf7-e5b69449a0f6-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/0af73e38-5a50-4820-acf7-e5b69449a0f6-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/0af73e38-5a50-4820-acf7-e5b69449a0f6",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/0af73e38-5a50-4820-acf7-e5b69449a0f6-t1",
+      "materialized_record_id": "0af73e38-5a50-4820-acf7-e5b69449a0f6-t1",
+      "source_record_sha256": "c24cd14355273170c6e0f2481a759b559b5c8831e0e7fe84a3e7c2f97d6a2e45",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "0f23b104",
+      "record_id": "0f23b104-abd2-4e3d-b553-c33991eb14ca-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/0f23b104-abd2-4e3d-b553-c33991eb14ca-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/0f23b104-abd2-4e3d-b553-c33991eb14ca",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/0f23b104-abd2-4e3d-b553-c33991eb14ca-t1",
+      "materialized_record_id": "0f23b104-abd2-4e3d-b553-c33991eb14ca-t1",
+      "source_record_sha256": "d785578eb273aa5fd9db99208da58ee5816355700496f4e30318c3c23c177dff",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "16cecbe0",
+      "record_id": "16cecbe0-3f73-4569-9e9f-322b71ef32e6-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/16cecbe0-3f73-4569-9e9f-322b71ef32e6-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/16cecbe0-3f73-4569-9e9f-322b71ef32e6",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/16cecbe0-3f73-4569-9e9f-322b71ef32e6-t1",
+      "materialized_record_id": "16cecbe0-3f73-4569-9e9f-322b71ef32e6-t1",
+      "source_record_sha256": "92b4110766401f82774394d527f99e2c80af483d85ca00ffa98b31a80acf460b",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "1c557efb",
+      "record_id": "1c557efb-98a0-4822-ba35-832ab45f3cd2-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/1c557efb-98a0-4822-ba35-832ab45f3cd2-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/1c557efb-98a0-4822-ba35-832ab45f3cd2",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/1c557efb-98a0-4822-ba35-832ab45f3cd2-t1",
+      "materialized_record_id": "1c557efb-98a0-4822-ba35-832ab45f3cd2-t1",
+      "source_record_sha256": "ae6723d36cfe2ccb60507d682ff8df770a2581cc24a01dcdbde71cccf1f38f96",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "1ecdc303",
+      "record_id": "1ecdc303-a41d-4bbf-8b6d-1ae54e1b02db-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/1ecdc303-a41d-4bbf-8b6d-1ae54e1b02db-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/1ecdc303-a41d-4bbf-8b6d-1ae54e1b02db",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/1ecdc303-a41d-4bbf-8b6d-1ae54e1b02db-t1",
+      "materialized_record_id": "1ecdc303-a41d-4bbf-8b6d-1ae54e1b02db-t1",
+      "source_record_sha256": "bb1c93899ad0ebc59847ede6198e34710f5fd808824dd6b019317ca20ed9c402",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "2533b530",
+      "record_id": "2533b530-afe7-4f22-a2af-758f7ce9501f-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2533b530-afe7-4f22-a2af-758f7ce9501f-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/2533b530-afe7-4f22-a2af-758f7ce9501f",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2533b530-afe7-4f22-a2af-758f7ce9501f-t1",
+      "materialized_record_id": "2533b530-afe7-4f22-a2af-758f7ce9501f-t1",
+      "source_record_sha256": "795d2ee37033ed50ca0da71e557a7c5064d785c2ad5e1f154224866407e2e1f7",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "25c734ab",
+      "record_id": "25c734ab-31cb-4bd1-b5ef-d370bcf3a267-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/25c734ab-31cb-4bd1-b5ef-d370bcf3a267-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/25c734ab-31cb-4bd1-b5ef-d370bcf3a267",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/25c734ab-31cb-4bd1-b5ef-d370bcf3a267-t1",
+      "materialized_record_id": "25c734ab-31cb-4bd1-b5ef-d370bcf3a267-t1",
+      "source_record_sha256": "fca0e6074ac83f32caf903f62856b0d7c90f872cee6fed25e5f60e4e89e83c06",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "266766f9",
+      "record_id": "266766f9-bbe4-4374-b641-aef2228bd07b-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/266766f9-bbe4-4374-b641-aef2228bd07b-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/266766f9-bbe4-4374-b641-aef2228bd07b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/266766f9-bbe4-4374-b641-aef2228bd07b-t1",
+      "materialized_record_id": "266766f9-bbe4-4374-b641-aef2228bd07b-t1",
+      "source_record_sha256": "b8b8797345aa6de5f0967d2ccaf3cc69ca125598a2e7182a91b0e96750ac6b54",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "2820c854",
+      "record_id": "2820c854-e9b9-4d94-ad41-e7ca0e980467-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2820c854-e9b9-4d94-ad41-e7ca0e980467-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/2820c854-e9b9-4d94-ad41-e7ca0e980467",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2820c854-e9b9-4d94-ad41-e7ca0e980467-t1",
+      "materialized_record_id": "2820c854-e9b9-4d94-ad41-e7ca0e980467-t1",
+      "source_record_sha256": "df74f9d20bcb065177ff12d80564d3b6c2e68f780f3020c40bac78971cc50516",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "2c97ff54",
+      "record_id": "2c97ff54-5ada-4cfe-805e-663745e098d2-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2c97ff54-5ada-4cfe-805e-663745e098d2-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/2c97ff54-5ada-4cfe-805e-663745e098d2",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2c97ff54-5ada-4cfe-805e-663745e098d2-t1",
+      "materialized_record_id": "2c97ff54-5ada-4cfe-805e-663745e098d2-t1",
+      "source_record_sha256": "4ecdf28f033a77f3b6c0a5526f539e046d2b8901041c4462a90c0fff67624f58",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "2d90f518",
+      "record_id": "2d90f518-63b6-423f-a307-cb1b01552e5b-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2d90f518-63b6-423f-a307-cb1b01552e5b-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/2d90f518-63b6-423f-a307-cb1b01552e5b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2d90f518-63b6-423f-a307-cb1b01552e5b-t1",
+      "materialized_record_id": "2d90f518-63b6-423f-a307-cb1b01552e5b-t1",
+      "source_record_sha256": "c0ade8dd70f1aad380978f3f5c64b73a778ceab6551f534db196a17d102c81ee",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "2dda08c1",
+      "record_id": "2dda08c1-5259-4a31-a11c-9a749fe89c75-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2dda08c1-5259-4a31-a11c-9a749fe89c75-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/2dda08c1-5259-4a31-a11c-9a749fe89c75",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/2dda08c1-5259-4a31-a11c-9a749fe89c75-t1",
+      "materialized_record_id": "2dda08c1-5259-4a31-a11c-9a749fe89c75-t1",
+      "source_record_sha256": "f509170d417fbccb105792494e830cd399ca9775a6f6c0923af7bda20db33978",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "300426e8",
+      "record_id": "300426e8-c4be-4c92-866c-f64e32b4a426-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/300426e8-c4be-4c92-866c-f64e32b4a426-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/300426e8-c4be-4c92-866c-f64e32b4a426",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/300426e8-c4be-4c92-866c-f64e32b4a426-t1",
+      "materialized_record_id": "300426e8-c4be-4c92-866c-f64e32b4a426-t1",
+      "source_record_sha256": "2d4b5994af9a426e657d058e3550dd1500a83633f3384d9a511677d06a945774",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "308ca5a1",
+      "record_id": "308ca5a1-c399-4f50-8415-35dbded7282b-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/308ca5a1-c399-4f50-8415-35dbded7282b-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/308ca5a1-c399-4f50-8415-35dbded7282b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/308ca5a1-c399-4f50-8415-35dbded7282b-t1",
+      "materialized_record_id": "308ca5a1-c399-4f50-8415-35dbded7282b-t1",
+      "source_record_sha256": "3373d6beea968cd570388996e41c16158da9600ea93578814aa9e5e5d0939725",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "344c5301",
+      "record_id": "344c5301-e7c2-461f-a22a-2fe4670da34a-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/344c5301-e7c2-461f-a22a-2fe4670da34a-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/344c5301-e7c2-461f-a22a-2fe4670da34a",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/344c5301-e7c2-461f-a22a-2fe4670da34a-t1",
+      "materialized_record_id": "344c5301-e7c2-461f-a22a-2fe4670da34a-t1",
+      "source_record_sha256": "7c215a8638ca6d27676869077f464a4f6714981a0a523ae4fb4238dc6bb7503f",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "4398056a",
+      "record_id": "4398056a-df54-4f20-9350-e4f25ed3d0da-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/4398056a-df54-4f20-9350-e4f25ed3d0da-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/4398056a-df54-4f20-9350-e4f25ed3d0da",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/4398056a-df54-4f20-9350-e4f25ed3d0da-t1",
+      "materialized_record_id": "4398056a-df54-4f20-9350-e4f25ed3d0da-t1",
+      "source_record_sha256": "14e9b22d42b8dd9409fe145286903da5640e2ff76c4ab4d23593fe14e564286b",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "43a6a287",
+      "record_id": "43a6a287-32cc-4aac-b858-6f67ce1f3816-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/43a6a287-32cc-4aac-b858-6f67ce1f3816-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/43a6a287-32cc-4aac-b858-6f67ce1f3816",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/43a6a287-32cc-4aac-b858-6f67ce1f3816-t1",
+      "materialized_record_id": "43a6a287-32cc-4aac-b858-6f67ce1f3816-t1",
+      "source_record_sha256": "7c908db6ede5159f60cfc1b66fb4d1ebe1dfb1a0aa4f1b543e2693f504961786",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "44f73d05",
+      "record_id": "44f73d05-b24c-44d1-b5fa-58902c9073a3-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/44f73d05-b24c-44d1-b5fa-58902c9073a3-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/44f73d05-b24c-44d1-b5fa-58902c9073a3",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/44f73d05-b24c-44d1-b5fa-58902c9073a3-t1",
+      "materialized_record_id": "44f73d05-b24c-44d1-b5fa-58902c9073a3-t1",
+      "source_record_sha256": "ec15de1db791d5641b204fef31594552691a8f09b959976e9ca64b4179ac6c81",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "4bc71371",
+      "record_id": "4bc71371-d5d6-4453-be37-8fa20aabf072-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/4bc71371-d5d6-4453-be37-8fa20aabf072-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/4bc71371-d5d6-4453-be37-8fa20aabf072",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/4bc71371-d5d6-4453-be37-8fa20aabf072-t1",
+      "materialized_record_id": "4bc71371-d5d6-4453-be37-8fa20aabf072-t1",
+      "source_record_sha256": "078333aeb766ea220b4b576bd50136f33d4a8d457f69af2e56dcf3a8ca670949",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "54b347e4",
+      "record_id": "54b347e4-6c5a-4eb2-9322-18eabc2e5682-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/54b347e4-6c5a-4eb2-9322-18eabc2e5682-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/54b347e4-6c5a-4eb2-9322-18eabc2e5682",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/54b347e4-6c5a-4eb2-9322-18eabc2e5682-t1",
+      "materialized_record_id": "54b347e4-6c5a-4eb2-9322-18eabc2e5682-t1",
+      "source_record_sha256": "846b8d5e7dca06530e17912bace0ea27ea48774a691db4db62d7665d692b2f1c",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "558300dd",
+      "record_id": "558300dd-1022-40ae-8854-7967befd2a0e-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/558300dd-1022-40ae-8854-7967befd2a0e-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/558300dd-1022-40ae-8854-7967befd2a0e",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/558300dd-1022-40ae-8854-7967befd2a0e-t1",
+      "materialized_record_id": "558300dd-1022-40ae-8854-7967befd2a0e-t1",
+      "source_record_sha256": "e47c0e215bf9aab20baa262feaec43490e59f91c009c4bcb5f06c78d51337a7f",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "580e4155",
+      "record_id": "580e4155-459b-4960-855b-43b8f21e107c-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/580e4155-459b-4960-855b-43b8f21e107c-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/580e4155-459b-4960-855b-43b8f21e107c",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/580e4155-459b-4960-855b-43b8f21e107c-t1",
+      "materialized_record_id": "580e4155-459b-4960-855b-43b8f21e107c-t1",
+      "source_record_sha256": "e38e768f93aa2d6b2236462990b1044bd4ab22bea6b3a12595b099e7839ae1a1",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "58c48b65",
+      "record_id": "58c48b65-613f-4636-85f2-cf12b72283a1-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/58c48b65-613f-4636-85f2-cf12b72283a1-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/58c48b65-613f-4636-85f2-cf12b72283a1",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/58c48b65-613f-4636-85f2-cf12b72283a1-t1",
+      "materialized_record_id": "58c48b65-613f-4636-85f2-cf12b72283a1-t1",
+      "source_record_sha256": "dd1afe66aeac5cd517f9b56d6a55f8f1ce515f4bc95972b3b91c05ac07ae6cc7",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "59168f18",
+      "record_id": "59168f18-6198-42a1-87a8-b363bdd9211a-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/59168f18-6198-42a1-87a8-b363bdd9211a-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/59168f18-6198-42a1-87a8-b363bdd9211a",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/59168f18-6198-42a1-87a8-b363bdd9211a-t1",
+      "materialized_record_id": "59168f18-6198-42a1-87a8-b363bdd9211a-t1",
+      "source_record_sha256": "df3ce4e861847fd803a5717204914fae099bbbb6c63e916b2c97050cbbeb910f",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "6119bdf0",
+      "record_id": "6119bdf0-a2a7-40d5-967c-654b4aa2677a-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6119bdf0-a2a7-40d5-967c-654b4aa2677a-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/6119bdf0-a2a7-40d5-967c-654b4aa2677a",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6119bdf0-a2a7-40d5-967c-654b4aa2677a-t1",
+      "materialized_record_id": "6119bdf0-a2a7-40d5-967c-654b4aa2677a-t1",
+      "source_record_sha256": "2f9d4334379a02794758d5844e69189409aeb2610bf7a038a75e9b1f806c699c",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "6650a6e1",
+      "record_id": "6650a6e1-3699-4309-801e-a24fa1c19ad4-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6650a6e1-3699-4309-801e-a24fa1c19ad4-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/6650a6e1-3699-4309-801e-a24fa1c19ad4",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6650a6e1-3699-4309-801e-a24fa1c19ad4-t1",
+      "materialized_record_id": "6650a6e1-3699-4309-801e-a24fa1c19ad4-t1",
+      "source_record_sha256": "9b9a08dc39fdae3c9da8e7be8b9e62945a9de4574d11b0c2d38e642ccb5b83d5",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "6781d99f",
+      "record_id": "6781d99f-dfe8-4697-abe4-f0404f7fbd3b-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/6781d99f-dfe8-4697-abe4-f0404f7fbd3b",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/6781d99f-dfe8-4697-abe4-f0404f7fbd3b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6781d99f-dfe8-4697-abe4-f0404f7fbd3b-t1",
+      "materialized_record_id": "6781d99f-dfe8-4697-abe4-f0404f7fbd3b",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "683417bc",
+      "record_id": "683417bc-09fc-4310-a99a-62a61bbe760b-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/683417bc-09fc-4310-a99a-62a61bbe760b-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/683417bc-09fc-4310-a99a-62a61bbe760b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/683417bc-09fc-4310-a99a-62a61bbe760b-t1",
+      "materialized_record_id": "683417bc-09fc-4310-a99a-62a61bbe760b-t1",
+      "source_record_sha256": "06299a34883845eee0b8556634b5f4ca9bd62cc3041cfef6cadedaf991eba9fe",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "69f5b32a",
+      "record_id": "69f5b32a-c776-4eae-9082-8b10f8ccedcf-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/69f5b32a-c776-4eae-9082-8b10f8ccedcf-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/69f5b32a-c776-4eae-9082-8b10f8ccedcf",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/69f5b32a-c776-4eae-9082-8b10f8ccedcf-t1",
+      "materialized_record_id": "69f5b32a-c776-4eae-9082-8b10f8ccedcf-t1",
+      "source_record_sha256": "7690f54409e90b684c3161294634971c345294e11d64dfafa8292054119a897a",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "6d46d6df",
+      "record_id": "6d46d6df-74c2-4466-8950-e3a8c90aaa1e-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6d46d6df-74c2-4466-8950-e3a8c90aaa1e-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/6d46d6df-74c2-4466-8950-e3a8c90aaa1e",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/6d46d6df-74c2-4466-8950-e3a8c90aaa1e-t1",
+      "materialized_record_id": "6d46d6df-74c2-4466-8950-e3a8c90aaa1e-t1",
+      "source_record_sha256": "3274217fbc5e9d72a2534d4dc1a1a37fda92e445691dfcfba40c6c84d9d17a5a",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "70f41135",
+      "record_id": "70f41135-54d8-471d-95c8-cf3a512fc5d6-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/70f41135-54d8-471d-95c8-cf3a512fc5d6-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/70f41135-54d8-471d-95c8-cf3a512fc5d6",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/70f41135-54d8-471d-95c8-cf3a512fc5d6-t1",
+      "materialized_record_id": "70f41135-54d8-471d-95c8-cf3a512fc5d6-t1",
+      "source_record_sha256": "3d65376ef9352437a58c4e19f2b513e47e2619f84b4a211d76dcc340c8f4f1fe",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "7a2b58b6",
+      "record_id": "7a2b58b6-0168-4258-ae28-fe5e09bf016b-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/7a2b58b6-0168-4258-ae28-fe5e09bf016b-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/7a2b58b6-0168-4258-ae28-fe5e09bf016b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/7a2b58b6-0168-4258-ae28-fe5e09bf016b-t1",
+      "materialized_record_id": "7a2b58b6-0168-4258-ae28-fe5e09bf016b-t1",
+      "source_record_sha256": "940f676392cede0453dda5e8a18067d91ecd0935aa04469c01ff713daa3b3ec8",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "7d50be33",
+      "record_id": "7d50be33-735d-455f-8e2a-b321d8bdacf8-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/7d50be33-735d-455f-8e2a-b321d8bdacf8-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/7d50be33-735d-455f-8e2a-b321d8bdacf8",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/7d50be33-735d-455f-8e2a-b321d8bdacf8-t1",
+      "materialized_record_id": "7d50be33-735d-455f-8e2a-b321d8bdacf8-t1",
+      "source_record_sha256": "78f3302e37f2e25c479465c2dfd40d724bdc945e1e440837dfd6b6c5cd3abedc",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "88f321d0",
+      "record_id": "88f321d0-7b74-4967-a8b9-1c8b5011766a-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/88f321d0-7b74-4967-a8b9-1c8b5011766a-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/88f321d0-7b74-4967-a8b9-1c8b5011766a",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/88f321d0-7b74-4967-a8b9-1c8b5011766a-t1",
+      "materialized_record_id": "88f321d0-7b74-4967-a8b9-1c8b5011766a-t1",
+      "source_record_sha256": "bcfd60c69395ee9a713c8efc404b6a399125c654bb3e51fa69d0e60b9a3dd9c5",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "8f72fd9c",
+      "record_id": "8f72fd9c-ae18-43fa-8fbd-803e2afdb524-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/8f72fd9c-ae18-43fa-8fbd-803e2afdb524-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/8f72fd9c-ae18-43fa-8fbd-803e2afdb524",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/8f72fd9c-ae18-43fa-8fbd-803e2afdb524-t1",
+      "materialized_record_id": "8f72fd9c-ae18-43fa-8fbd-803e2afdb524-t1",
+      "source_record_sha256": "6813e2adbf4a832d554bc763ba3d727cfd67264cd567cc6ca53e69a2b7e228ce",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "903981b6",
+      "record_id": "903981b6-bded-406c-aecc-d5739f78f10f-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/903981b6-bded-406c-aecc-d5739f78f10f",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/903981b6-bded-406c-aecc-d5739f78f10f",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/903981b6-bded-406c-aecc-d5739f78f10f-t1",
+      "materialized_record_id": "903981b6-bded-406c-aecc-d5739f78f10f",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "922946a8",
+      "record_id": "922946a8-3fb5-495d-88fe-519094434824-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/922946a8-3fb5-495d-88fe-519094434824-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/922946a8-3fb5-495d-88fe-519094434824",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/922946a8-3fb5-495d-88fe-519094434824-t1",
+      "materialized_record_id": "922946a8-3fb5-495d-88fe-519094434824-t1",
+      "source_record_sha256": "a52dbfdae8ec631821903472e96807df8986bda847764ed736e65b9f0eef0d98",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "955d5bd4",
+      "record_id": "955d5bd4-6a1f-49d3-9709-034e09036a16-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/955d5bd4-6a1f-49d3-9709-034e09036a16-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/955d5bd4-6a1f-49d3-9709-034e09036a16",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/955d5bd4-6a1f-49d3-9709-034e09036a16-t1",
+      "materialized_record_id": "955d5bd4-6a1f-49d3-9709-034e09036a16-t1",
+      "source_record_sha256": "907efae855299e5bc4157c77eca68eccd0aceadc2806d5e78c4649d46538ced3",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "98519817",
+      "record_id": "98519817-ec3a-44a0-b96b-468f4feaa0b0-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/98519817-ec3a-44a0-b96b-468f4feaa0b0-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/98519817-ec3a-44a0-b96b-468f4feaa0b0",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/98519817-ec3a-44a0-b96b-468f4feaa0b0-t1",
+      "materialized_record_id": "98519817-ec3a-44a0-b96b-468f4feaa0b0-t1",
+      "source_record_sha256": "e207693bdce5790fda85b3eb50d3e3f44f07aecc7d81894c818c4a38f7bd0d8f",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "9964fcc9",
+      "record_id": "9964fcc9-4301-4418-a449-b2b56d4f92fa-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9964fcc9-4301-4418-a449-b2b56d4f92fa-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/9964fcc9-4301-4418-a449-b2b56d4f92fa",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9964fcc9-4301-4418-a449-b2b56d4f92fa-t1",
+      "materialized_record_id": "9964fcc9-4301-4418-a449-b2b56d4f92fa-t1",
+      "source_record_sha256": "22fd0e4e96674af2d19a739fb86057e1609400c6815142d37d40d749a4da5802",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "9b17aa63",
+      "record_id": "9b17aa63-b6ea-48b4-8598-679b5a10840f-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9b17aa63-b6ea-48b4-8598-679b5a10840f-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/9b17aa63-b6ea-48b4-8598-679b5a10840f",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9b17aa63-b6ea-48b4-8598-679b5a10840f-t1",
+      "materialized_record_id": "9b17aa63-b6ea-48b4-8598-679b5a10840f-t1",
+      "source_record_sha256": "ea90ddf80375e82b052739552ace1a2fed1b4abe47598d768a24cbd7fbc58edd",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "9b1f685e",
+      "record_id": "9b1f685e-c670-4c1e-92c0-8c8bcaa7d8cf-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9b1f685e-c670-4c1e-92c0-8c8bcaa7d8cf-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/9b1f685e-c670-4c1e-92c0-8c8bcaa7d8cf",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9b1f685e-c670-4c1e-92c0-8c8bcaa7d8cf-t1",
+      "materialized_record_id": "9b1f685e-c670-4c1e-92c0-8c8bcaa7d8cf-t1",
+      "source_record_sha256": "8c3051f2a421bcbc3c2f26d82afa07292563d09359b1af66f3b5e0c276495eeb",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "9ee7ace7",
+      "record_id": "9ee7ace7-2dee-4ec3-8b97-180464c1a18e-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9ee7ace7-2dee-4ec3-8b97-180464c1a18e-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/9ee7ace7-2dee-4ec3-8b97-180464c1a18e",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/9ee7ace7-2dee-4ec3-8b97-180464c1a18e-t1",
+      "materialized_record_id": "9ee7ace7-2dee-4ec3-8b97-180464c1a18e-t1",
+      "source_record_sha256": "32c269a1a13cb8cccb54351045d79a5308f64937fc7d1581144eb08c2318a691",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "a2542280",
+      "record_id": "a2542280-7954-4254-8771-9932460835e9-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a2542280-7954-4254-8771-9932460835e9-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a2542280-7954-4254-8771-9932460835e9",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a2542280-7954-4254-8771-9932460835e9-t1",
+      "materialized_record_id": "a2542280-7954-4254-8771-9932460835e9-t1",
+      "source_record_sha256": "cc1979901c1c5d5abdd8767269a102ba3d38b477d690717291f5239cd4ed7145",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "a3be3afa",
+      "record_id": "a3be3afa-806d-45cc-a682-761311dbbfb9-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a3be3afa-806d-45cc-a682-761311dbbfb9",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a3be3afa-806d-45cc-a682-761311dbbfb9",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a3be3afa-806d-45cc-a682-761311dbbfb9-t1",
+      "materialized_record_id": "a3be3afa-806d-45cc-a682-761311dbbfb9",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "a6dbfd83",
+      "record_id": "a6dbfd83-69e2-4140-865f-128a6dd670e1-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a6dbfd83-69e2-4140-865f-128a6dd670e1-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a6dbfd83-69e2-4140-865f-128a6dd670e1",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a6dbfd83-69e2-4140-865f-128a6dd670e1-t1",
+      "materialized_record_id": "a6dbfd83-69e2-4140-865f-128a6dd670e1-t1",
+      "source_record_sha256": "75c601fae64ec969771cebdee172eb106c9557d2217afc16095322148f0b8fbe",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "a767c1eb",
+      "record_id": "a767c1eb-72b8-4432-b463-e39879a84f14-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a767c1eb-72b8-4432-b463-e39879a84f14-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a767c1eb-72b8-4432-b463-e39879a84f14",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a767c1eb-72b8-4432-b463-e39879a84f14-t1",
+      "materialized_record_id": "a767c1eb-72b8-4432-b463-e39879a84f14-t1",
+      "source_record_sha256": "b56b948f1ff57c88e05d22f51683adc20df45f18a4190adace972a45176329e8",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "a84314f2",
+      "record_id": "a84314f2-f620-462a-b42c-47cb8e557de7-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a84314f2-f620-462a-b42c-47cb8e557de7-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a84314f2-f620-462a-b42c-47cb8e557de7",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a84314f2-f620-462a-b42c-47cb8e557de7-t1",
+      "materialized_record_id": "a84314f2-f620-462a-b42c-47cb8e557de7-t1",
+      "source_record_sha256": "7b4a8dd739190037dabeec926a758d6069657caaf102beef6b2b272d5a6b193e",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "a99fe93c",
+      "record_id": "a99fe93c-1409-4518-af8b-bd564736e604-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a99fe93c-1409-4518-af8b-bd564736e604",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/a99fe93c-1409-4518-af8b-bd564736e604",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/a99fe93c-1409-4518-af8b-bd564736e604-t1",
+      "materialized_record_id": "a99fe93c-1409-4518-af8b-bd564736e604",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "af7e2223",
+      "record_id": "af7e2223-b2f3-4e0e-9494-e7ac303dbbee-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/af7e2223-b2f3-4e0e-9494-e7ac303dbbee",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/af7e2223-b2f3-4e0e-9494-e7ac303dbbee",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/af7e2223-b2f3-4e0e-9494-e7ac303dbbee-t1",
+      "materialized_record_id": "af7e2223-b2f3-4e0e-9494-e7ac303dbbee",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "b2d8de54",
+      "record_id": "b2d8de54-e55a-494a-a564-5beb6e0e61ad-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b2d8de54-e55a-494a-a564-5beb6e0e61ad-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/b2d8de54-e55a-494a-a564-5beb6e0e61ad",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b2d8de54-e55a-494a-a564-5beb6e0e61ad-t1",
+      "materialized_record_id": "b2d8de54-e55a-494a-a564-5beb6e0e61ad-t1",
+      "source_record_sha256": "ace08607fbcef48a541e411d8c4bf83c3dc50bdd263fb139ec20c98763dc8ea9",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "b557f46e",
+      "record_id": "b557f46e-0ef0-4869-bd12-4ddc4f553f5b-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b557f46e-0ef0-4869-bd12-4ddc4f553f5b-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/b557f46e-0ef0-4869-bd12-4ddc4f553f5b",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b557f46e-0ef0-4869-bd12-4ddc4f553f5b-t1",
+      "materialized_record_id": "b557f46e-0ef0-4869-bd12-4ddc4f553f5b-t1",
+      "source_record_sha256": "99ae2fd992061abfb01873426fb2af02838b9af0e5e621945701c5c26b662780",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "b5dd40a4",
+      "record_id": "b5dd40a4-1a68-4778-9dee-bf2f146fa2fb-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b5dd40a4-1a68-4778-9dee-bf2f146fa2fb-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/b5dd40a4-1a68-4778-9dee-bf2f146fa2fb",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b5dd40a4-1a68-4778-9dee-bf2f146fa2fb-t1",
+      "materialized_record_id": "b5dd40a4-1a68-4778-9dee-bf2f146fa2fb-t1",
+      "source_record_sha256": "2df8f085d0c17af643e5a00b81132a4a875a26b961e91ba6f92b8270da7e1893",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "b7586d96",
+      "record_id": "b7586d96-93a6-4432-870b-5caa3573e255-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b7586d96-93a6-4432-870b-5caa3573e255-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/b7586d96-93a6-4432-870b-5caa3573e255",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b7586d96-93a6-4432-870b-5caa3573e255-t1",
+      "materialized_record_id": "b7586d96-93a6-4432-870b-5caa3573e255-t1",
+      "source_record_sha256": "29901949c61e0fe1271cd516497c1e3ca640a589502186deabfae3dd142c2db2",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "b886eb35",
+      "record_id": "b886eb35-945d-4f99-8adf-3c0876404921-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b886eb35-945d-4f99-8adf-3c0876404921-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/b886eb35-945d-4f99-8adf-3c0876404921",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/b886eb35-945d-4f99-8adf-3c0876404921-t1",
+      "materialized_record_id": "b886eb35-945d-4f99-8adf-3c0876404921-t1",
+      "source_record_sha256": "9442a541ce5a056e88094eee18448fb47683668588449b1e4940274dd225a983",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "bad8aae1",
+      "record_id": "bad8aae1-8559-4f2c-a5db-0c0bd90cb0cb-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/bad8aae1-8559-4f2c-a5db-0c0bd90cb0cb-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/bad8aae1-8559-4f2c-a5db-0c0bd90cb0cb",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/bad8aae1-8559-4f2c-a5db-0c0bd90cb0cb-t1",
+      "materialized_record_id": "bad8aae1-8559-4f2c-a5db-0c0bd90cb0cb-t1",
+      "source_record_sha256": "57223e60e0dc601e03bc4d8c0e7047ac2b4fa36407989175d1f8c58b77550839",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "bdd4d533",
+      "record_id": "bdd4d533-6e28-4346-ace8-c3c3b4edf635-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/bdd4d533-6e28-4346-ace8-c3c3b4edf635-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/bdd4d533-6e28-4346-ace8-c3c3b4edf635",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/bdd4d533-6e28-4346-ace8-c3c3b4edf635-t1",
+      "materialized_record_id": "bdd4d533-6e28-4346-ace8-c3c3b4edf635-t1",
+      "source_record_sha256": "5561ef1c7d5e7c4b4351f9a0f59cbf42363ed63ba165f32c02427ae4f4ade3e7",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "c50ccbcc",
+      "record_id": "c50ccbcc-4e85-42f6-bcc9-633a35a27918-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/c50ccbcc-4e85-42f6-bcc9-633a35a27918-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/c50ccbcc-4e85-42f6-bcc9-633a35a27918",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/c50ccbcc-4e85-42f6-bcc9-633a35a27918-t1",
+      "materialized_record_id": "c50ccbcc-4e85-42f6-bcc9-633a35a27918-t1",
+      "source_record_sha256": "ddf95ea70d5f2b52da62fc1728304aec994fcc90357fba8cd2ce8be3510b6ac7",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "c975e2cd",
+      "record_id": "c975e2cd-3433-49d9-b6f0-8713ae754877-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/c975e2cd-3433-49d9-b6f0-8713ae754877-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/c975e2cd-3433-49d9-b6f0-8713ae754877",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/c975e2cd-3433-49d9-b6f0-8713ae754877-t1",
+      "materialized_record_id": "c975e2cd-3433-49d9-b6f0-8713ae754877-t1",
+      "source_record_sha256": "051cb5734ba46091f20a14d53363ca7ba6f9dbbcd1fadb20f03dc65b79d2f4bc",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "ce73cfad",
+      "record_id": "ce73cfad-4e4b-48b7-848a-200e775485cc-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/ce73cfad-4e4b-48b7-848a-200e775485cc-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/ce73cfad-4e4b-48b7-848a-200e775485cc",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/ce73cfad-4e4b-48b7-848a-200e775485cc-t1",
+      "materialized_record_id": "ce73cfad-4e4b-48b7-848a-200e775485cc-t1",
+      "source_record_sha256": "0501b969d8e5a7cadaaa08fc8cb5779a95d085cea5bce532744b01743abc856a",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "d05a0f57",
+      "record_id": "d05a0f57-af50-4216-996d-5c30544fb642-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d05a0f57-af50-4216-996d-5c30544fb642-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d05a0f57-af50-4216-996d-5c30544fb642",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d05a0f57-af50-4216-996d-5c30544fb642-t1",
+      "materialized_record_id": "d05a0f57-af50-4216-996d-5c30544fb642-t1",
+      "source_record_sha256": "f39bfd462f26e85152833d20ca2337a256ce3e9520e1b48eb4057340fe9765bc",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "d0e31f7c",
+      "record_id": "d0e31f7c-11f9-4dfe-b9d5-c252e57f8457-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d0e31f7c-11f9-4dfe-b9d5-c252e57f8457-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d0e31f7c-11f9-4dfe-b9d5-c252e57f8457",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d0e31f7c-11f9-4dfe-b9d5-c252e57f8457-t1",
+      "materialized_record_id": "d0e31f7c-11f9-4dfe-b9d5-c252e57f8457-t1",
+      "source_record_sha256": "6a94ce58ba57ec240c9b8085594ccd215562e10447ae2defc56e174ea2624e8c",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "d23765c0",
+      "record_id": "d23765c0-3cfe-4ddd-9a16-542acd3c4c25-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d23765c0-3cfe-4ddd-9a16-542acd3c4c25-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d23765c0-3cfe-4ddd-9a16-542acd3c4c25",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d23765c0-3cfe-4ddd-9a16-542acd3c4c25-t1",
+      "materialized_record_id": "d23765c0-3cfe-4ddd-9a16-542acd3c4c25-t1",
+      "source_record_sha256": "69693face6a10dd83356dfa2c00ae21bc5755a2b1f39a2c257735658a8a0c027",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "d790b154",
+      "record_id": "d790b154-66a3-416b-9523-f76271138a7d-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d790b154-66a3-416b-9523-f76271138a7d-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d790b154-66a3-416b-9523-f76271138a7d",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d790b154-66a3-416b-9523-f76271138a7d-t1",
+      "materialized_record_id": "d790b154-66a3-416b-9523-f76271138a7d-t1",
+      "source_record_sha256": "7bc0e91c37c733176f6544915cb1f649a6fade3a42b7a8a5e22b4c36dd1d5900",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "d80a986d",
+      "record_id": "d80a986d-d241-4731-94c0-09e7afa6427f-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d80a986d-d241-4731-94c0-09e7afa6427f",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d80a986d-d241-4731-94c0-09e7afa6427f",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d80a986d-d241-4731-94c0-09e7afa6427f-t1",
+      "materialized_record_id": "d80a986d-d241-4731-94c0-09e7afa6427f",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "d86fa99a",
+      "record_id": "d86fa99a-426b-462b-b012-a88727f7cf33-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d86fa99a-426b-462b-b012-a88727f7cf33-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/d86fa99a-426b-462b-b012-a88727f7cf33",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/d86fa99a-426b-462b-b012-a88727f7cf33-t1",
+      "materialized_record_id": "d86fa99a-426b-462b-b012-a88727f7cf33-t1",
+      "source_record_sha256": "2ead1fda6c4e8c3622935bc9c23f315f904ab1b0c35c98254f811a84558d9b99",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "db35f573",
+      "record_id": "db35f573-666d-4351-a705-d445205dcb84-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/db35f573-666d-4351-a705-d445205dcb84-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/db35f573-666d-4351-a705-d445205dcb84",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/db35f573-666d-4351-a705-d445205dcb84-t1",
+      "materialized_record_id": "db35f573-666d-4351-a705-d445205dcb84-t1",
+      "source_record_sha256": "7dbf7ddeef449210cc0806e6c1f3929782e7259e722f7d2bdb127fa7462076ac",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "ddbd0479",
+      "record_id": "ddbd0479-90c2-49a7-8733-2c1dd8d8f32c-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/ddbd0479-90c2-49a7-8733-2c1dd8d8f32c-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/ddbd0479-90c2-49a7-8733-2c1dd8d8f32c",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/ddbd0479-90c2-49a7-8733-2c1dd8d8f32c-t1",
+      "materialized_record_id": "ddbd0479-90c2-49a7-8733-2c1dd8d8f32c-t1",
+      "source_record_sha256": "c3eb165c765f49170aeaf14827c86622c121959fcc8a47c52a2815891817bed9",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "e3f2c7a1",
+      "record_id": "e3f2c7a1-8646-4e8d-971d-997170de68d9-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e3f2c7a1-8646-4e8d-971d-997170de68d9-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/e3f2c7a1-8646-4e8d-971d-997170de68d9",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e3f2c7a1-8646-4e8d-971d-997170de68d9-t1",
+      "materialized_record_id": "e3f2c7a1-8646-4e8d-971d-997170de68d9-t1",
+      "source_record_sha256": "35076b8957e7cd8ba13d83c0aae694c0eec679a8865680fd89007a7bb67033e7",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 3,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "e4c18e21",
+      "record_id": "e4c18e21-cc46-48ae-bc58-296f1cd9ae2a-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e4c18e21-cc46-48ae-bc58-296f1cd9ae2a-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/e4c18e21-cc46-48ae-bc58-296f1cd9ae2a",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e4c18e21-cc46-48ae-bc58-296f1cd9ae2a-t1",
+      "materialized_record_id": "e4c18e21-cc46-48ae-bc58-296f1cd9ae2a-t1",
+      "source_record_sha256": "0ba819bda14d8e449554cfffe8593929cf7bb814e7aff989fdfc7c3e068891f3",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "e506980f",
+      "record_id": "e506980f-13de-43e1-9cdf-2e5b37514675-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e506980f-13de-43e1-9cdf-2e5b37514675-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/e506980f-13de-43e1-9cdf-2e5b37514675",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e506980f-13de-43e1-9cdf-2e5b37514675-t1",
+      "materialized_record_id": "e506980f-13de-43e1-9cdf-2e5b37514675-t1",
+      "source_record_sha256": "1588e67ec1dfba1ece77dcbc53160d7b91078599592f5c0769b67a6016a01fe8",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "e50c274c",
+      "record_id": "e50c274c-91d8-45da-8d23-7e4f92280b58-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e50c274c-91d8-45da-8d23-7e4f92280b58-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/e50c274c-91d8-45da-8d23-7e4f92280b58",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/e50c274c-91d8-45da-8d23-7e4f92280b58-t1",
+      "materialized_record_id": "e50c274c-91d8-45da-8d23-7e4f92280b58-t1",
+      "source_record_sha256": "072e6b5f84ec6a8edae7a9bd2f3be9df46998101734d006bfb3edbc44c6aa811",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "f0d0d43c",
+      "record_id": "f0d0d43c-d9d7-4440-a88d-97ce58ed074a-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/f0d0d43c-d9d7-4440-a88d-97ce58ed074a-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/f0d0d43c-d9d7-4440-a88d-97ce58ed074a",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/f0d0d43c-d9d7-4440-a88d-97ce58ed074a-t1",
+      "materialized_record_id": "f0d0d43c-d9d7-4440-a88d-97ce58ed074a-t1",
+      "source_record_sha256": "f97799a98d4524b32c09002288d9f80e103be7535130371ac7a2d113e7f4d53b",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": true
+    },
+    {
+      "id": "f9053f8e",
+      "record_id": "f9053f8e-7fcb-4100-8dce-8197f44c4e74-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/f9053f8e-7fcb-4100-8dce-8197f44c4e74-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/f9053f8e-7fcb-4100-8dce-8197f44c4e74",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/f9053f8e-7fcb-4100-8dce-8197f44c4e74-t1",
+      "materialized_record_id": "f9053f8e-7fcb-4100-8dce-8197f44c4e74-t1",
+      "source_record_sha256": "2a406c19bf04caed89bb4351d483ff7c45900f2ca5417ded88dd09014c1315d9",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 2,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "f9b63fe4",
+      "record_id": "f9b63fe4-3922-4441-9a98-99e983c820d1-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/f9b63fe4-3922-4441-9a98-99e983c820d1-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/f9b63fe4-3922-4441-9a98-99e983c820d1",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/f9b63fe4-3922-4441-9a98-99e983c820d1-t1",
+      "materialized_record_id": "f9b63fe4-3922-4441-9a98-99e983c820d1-t1",
+      "source_record_sha256": "3d603e1d3bd93c6c1fec795a1855e02d087e02a73298263256a3e17fd7de308e",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 0,
+      "original_dataset_split": "val",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "fdaa829a",
+      "record_id": "fdaa829a-f617-4cd2-91c1-642454a4db87-t1",
+      "s3_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/fdaa829a-f617-4cd2-91c1-642454a4db87-t1",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/fdaa829a-f617-4cd2-91c1-642454a4db87",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/fdaa829a-f617-4cd2-91c1-642454a4db87-t1",
+      "materialized_record_id": "fdaa829a-f617-4cd2-91c1-642454a4db87-t1",
+      "source_record_sha256": "7fdc78d88f9faf2605903b983cadbd5509704160b9d7fabcbccba76cab6e0904",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 1,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "ff8f43cc",
+      "record_id": "ff8f43cc-2797-45d1-a1a4-d8a411c658bb-t1",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/ff8f43cc-2797-45d1-a1a4-d8a411c658bb",
+      "raw_demonstration_s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/ff8f43cc-2797-45d1-a1a4-d8a411c658bb",
+      "dataset_record_uri": "s3://configinc-praxis/action-model/doyeol/datasets/vega-1p-7-yangjae-t1/records/ff8f43cc-2797-45d1-a1a4-d8a411c658bb-t1",
+      "materialized_record_id": "ff8f43cc-2797-45d1-a1a4-d8a411c658bb",
+      "source_record_sha256": "c4d393f3cb80686ceff1973a3aa6667668bded4ca79097eec402e12402033491",
+      "roles": [
+        "dynamics_fit",
+        "scene_initialization",
+        "replay_regression"
+      ],
+      "dynamics_fold": 4,
+      "original_dataset_split": "train",
+      "policy_evaluation_start": false
+    },
+    {
+      "id": "50715e77",
+      "record_id": "50715e77-3a5b-4a6d-8bfd-5ad3050a05c6",
+      "s3_uri": "s3://configinc-praxis/data-platform/records/vega-1p-7/catalog/50715e77-3a5b-4a6d-8bfd-5ad3050a05c6",
+      "source_record_sha256": "27c085c9dd5436277ced3f461058b387454f7bcaea77004d339de75a73c4c640",
+      "roles": [
+        "policy_home_initialization"
+      ],
+      "record_kind": "real_inference"
+    }
+  ],
+  "source_kernel_sha256": {
+    "policy_eval.py": "91c67fa042ee0f8b184fe4998abd8702f22fa5ac835690b8aee0e170d154d9d2",
+    "sim_util.py": "16a17dd9c7c0d5ef8d5d0d54152b045e6fb3fe25fb6a7dbb036b959373dc2016",
+    "rec.py": "21238dfe76dd15b7352e6a6deece6b255f0faf6c764abd1489e283e8404aa527",
+    "render.py": "cba733a3167c03d36bb4604c3a498d6c8c7cf1ab054d083cb66d50c21098bbf4",
+    "camcal.py": "d9c429fe119ee7c2bdfa2d383dc4bf570b2d1c0fa37bc91548ce8a087dc07d27",
+    "linkcheck.py": "315bc6704d7429452da7e724a43dd7de9f5fc347ef977d398a10d423aebc4872",
+    "dims.py": "46e59b13224ce2c3229f374a2acb1b2573b2049c8c3f379bed43765f37ae8730",
+    "vega_ctrl.py": "bea08b2362beec0a39012e1d9c15e0450fcb45bd18fca9c4cd47ebe1c969dc32",
+    "native_exec.py": "8ad72518aebc1cf20031a06c8ab22f2ec2afa07ba5cda40517d82469adaeed3d"
+  },
+  "limitations": [
+    "Functional lock coupling: 23 mm gate, 5 degree axial retention, 1 mm withdrawal hysteresis are modeling assumptions.",
+    "Temporary key pickup weld is part of this version.",
+    "h_all uses all 80 real trajectories, including policy evaluation placements; this is not unseen-dynamics generalization.",
+    "Historical command replay: 54/80; alignment oracle 71/71 is not a benchmark score.",
+    "Complete camera/geometry calibration fitting episode subsets are not yet fully audited."
+  ],
+  "release_status": "internal-preview"
+}
