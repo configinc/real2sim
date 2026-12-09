@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+**/obj
+**/*.so
+**/build.json
+build/*.log
+build/*.json
+results
+dist
