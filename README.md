@@ -62,6 +62,23 @@ The identified component is **robot command-to-motion response**, not complete r
 
 This is an internal preview. It preserves the adopted 23 mm functional lock model, 5° axial retention, 1 mm withdrawal hysteresis and temporary pickup weld. Historical unchanged-command replay is 54/80. Neither this release nor the 71/71 alignment oracle proves a physically exact twin. Complete camera/geometry fitting episode subsets still need a lineage audit; the manifest states this gap. The migration tests cover short-run parity and packaging, not a fresh 80-episode requalification.
 
+## Install the published internal preview
+
+Linux, Python 3.12 and a C++20 compiler are required. Authenticate AWS with your own company profile; the archive is private. The commands below use the default cache location (unset `SIMBENCH_HOME`). Archive identity is also recorded in `environments/lge-demo-padlock/release.json`.
+
+```bash
+git clone --branch real2sim https://github.com/configinc/real2sim.git
+cd real2sim
+python -m venv .venv
+source .venv/bin/activate
+pip install '.[dev]'
+mkdir -p dist
+aws s3 cp s3://configinc-praxis/action-model/doyeol/real2sim/environments/lge-demo-padlock/0.1.0/lge-demo-padlock-0.1.0.tar.gz dist/
+simbench install dist/lge-demo-padlock-0.1.0.tar.gz --sha256 46c9f7b2233264442f85d0f18843184a5fd06e3f7c77ada729eadda54e047edf
+python ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.0/bootstrap/build_native.py ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.0
+simbench smoke lge-demo-padlock
+```
+
 ## Development and release
 
 ```bash

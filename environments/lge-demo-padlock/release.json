@@ -1,0 +1,11 @@
+{
+  "environment": "lge-demo-padlock",
+  "version": "0.1.0",
+  "status": "internal-preview",
+  "bundle_uri": "s3://configinc-praxis/action-model/doyeol/real2sim/environments/lge-demo-padlock/0.1.0/lge-demo-padlock-0.1.0.tar.gz",
+  "sha256": "46c9f7b2233264442f85d0f18843184a5fd06e3f7c77ada729eadda54e047edf",
+  "bytes": 20965301,
+  "python_tested": "3.12",
+  "mujoco": "3.12.0",
+  "native_build_required": true
+}

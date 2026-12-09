@@ -6,15 +6,19 @@
 
 ## 실행
 
-Linux / Python 3.12 / C++20 컴파일러가 필요합니다. 상태만 확인하는 smoke에는 GPU가 필요 없습니다. RGB에는 EGL 또는 OSMesa가 필요합니다.
+Linux / Python 3.12 / C++20 컴파일러가 필요합니다. 사내 AWS 계정으로 S3 접근을 인증한 뒤 아래 명령을 실행합니다. 기본 캐시 경로를 사용하는 예시이므로 `SIMBENCH_HOME`은 설정하지 않습니다. 상태만 확인하는 smoke에는 GPU가 필요 없습니다. RGB에는 EGL 또는 OSMesa가 필요합니다.
 
 ```bash
-pip install -e '.[dev]'
-python tools/build_native.py build/lge-demo-padlock-0.1.0
-simbench register build/lge-demo-padlock-0.1.0
-simbench list
-simbench smoke lge-demo-padlock --output results/smoke.json
-MUJOCO_GL=egl simbench smoke lge-demo-padlock --images
+git clone --branch real2sim https://github.com/configinc/real2sim.git
+cd real2sim
+python -m venv .venv
+source .venv/bin/activate
+pip install '.[dev]'
+mkdir -p dist
+aws s3 cp s3://configinc-praxis/action-model/doyeol/real2sim/environments/lge-demo-padlock/0.1.0/lge-demo-padlock-0.1.0.tar.gz dist/
+simbench install dist/lge-demo-padlock-0.1.0.tar.gz --sha256 46c9f7b2233264442f85d0f18843184a5fd06e3f7c77ada729eadda54e047edf
+python ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.0/bootstrap/build_native.py ~/.cache/config-sim-bench/bundles/lge-demo-padlock/0.1.0
+simbench smoke lge-demo-padlock
 ```
 
 다른 머신에는 배포용 `tar.gz`와 SHA-256을 전달합니다. `simbench install ARCHIVE --sha256 HASH`로 검증·등록한 뒤, 출력된 BUNDLE 경로의 `bootstrap/build_native.py`로 네이티브 컨트롤러를 빌드합니다. 실행 시 원래 연구 폴더나 전체 demonstration 다운로드는 필요하지 않습니다. 캐시·등록 위치는 `SIMBENCH_HOME`으로 지정합니다.
