@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+from packaging.version import InvalidVersion, Version
 
 class IntegrityError(ValueError): pass
 
@@ -54,9 +55,23 @@ def register(bundle):
     temp=dest.with_suffix('.tmp');temp.write_text(json.dumps({'bundle':str(root),'manifest_sha256':identity,'files_lock_sha256':hashlib.sha256((root/'files.sha256.json').read_bytes()).hexdigest()}));temp.replace(dest)
     return data
 
-def resolve(env_id,version):
-    if any(not re.fullmatch(r'[a-z0-9][a-z0-9._-]*',v) for v in (env_id,version)):raise ValueError('Invalid environment identity')
-    path=registry_home()/'registry'/env_id/(version+'.json')
+def resolve(env_id,version=None):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9._-]*',env_id):raise ValueError('Invalid environment identity')
+    directory=registry_home()/'registry'/env_id
+    if version is None:
+        versions=[]
+        for candidate in directory.glob('*.json'):
+            try:
+                parsed=Version(candidate.stem)
+            except InvalidVersion:
+                continue
+            versions.append((parsed,candidate.stem))
+        if not versions:
+            raise FileNotFoundError(f'No version of {env_id} is installed for automatic selection; specify --version or register a bundle')
+        stable=[entry for entry in versions if not entry[0].is_prerelease and not entry[0].is_devrelease]
+        version=max(stable or versions)[1]
+    if not re.fullmatch(r'[a-z0-9][a-z0-9._-]*',version):raise ValueError('Invalid environment identity')
+    path=directory/(version+'.json')
     if not path.exists():raise FileNotFoundError(f'{env_id}@{version} is not installed; run simbench register BUNDLE')
     row=json.loads(path.read_text());root=Path(row['bundle']);data=verify(root)
     if hashlib.sha256((root/'files.sha256.json').read_bytes()).hexdigest()!=row['files_lock_sha256']:raise IntegrityError('Registered file lock changed')

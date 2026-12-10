@@ -19,6 +19,22 @@ def test_registry_roundtrip_and_corruption(bundle):
     (bundle/'servo.json').write_text('{"changed":1}')
     with pytest.raises(IntegrityError):resolve('fixture-task','0.1.0')
 
+def test_default_version_is_selected_per_environment(bundle):
+    base = manifest(bundle)
+    versions = [('fixture-task', '0.2.1'), ('fixture-task', '0.10.0'),
+                ('fixture-task', '0.11.0-rc.1'), ('other-task', '2.0.0')]
+    for name, version in versions:
+        root = bundle.parent / (name + '@' + version)
+        root.mkdir()
+        (root / 'servo.json').write_text('{}')
+        (root / 'manifest.json').write_text(json.dumps({**base, 'id': name, 'version': version}))
+        seal(root)
+        register(root)
+
+    assert resolve('fixture-task')[1]['version'] == '0.10.0'
+    assert resolve('other-task')[1]['version'] == '2.0.0'
+    assert resolve('fixture-task', '0.11.0-rc.1')[1]['version'] == '0.11.0-rc.1'
+
 def test_required_source_lineage(bundle):
     p=bundle/'manifest.json';d=json.loads(p.read_text());d['dynamics']['fit_episode_ids']=['missing'];p.write_text(json.dumps(d))
     with pytest.raises(ValueError,match='source demonstrations'):manifest(bundle)

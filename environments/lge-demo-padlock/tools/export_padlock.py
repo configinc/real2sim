@@ -60,5 +60,5 @@ manifest=dict(schema_version=1,id='lge-demo-padlock',version='0.1.0',backend='mu
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 files={str(f.relative_to(out)):sha(f) for f in sorted(out.rglob('*')) if f.is_file() and f.name!='files.sha256.json' and 'obj' not in f.parts and '__pycache__' not in f.parts and f.suffix!='.so' and f.name!='build.json'}
 (out/'files.sha256.json').write_text(json.dumps(files,indent=2)+'\n')
-repo=Path(__file__).resolve().parents[1];(repo/'environments/lge-demo-padlock/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+environment=Path(__file__).resolve().parents[1];(environment/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps({'bundle':str(out),'files':len(files),'demonstrations':len(demos),'bytes':sum(f.stat().st_size for f in out.rglob('*') if f.is_file())}))

@@ -2,7 +2,7 @@
 __version__ = "0.1.1"
 from .registry import environments, register
 
-def make(env_id, *, version='0.1.1', **kwargs):
+def make(env_id, *, version=None, **kwargs):
     from .registry import resolve
     import importlib
     root,spec=resolve(env_id,version)

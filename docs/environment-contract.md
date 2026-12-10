@@ -19,6 +19,4 @@ The Python runtime accepts `(bundle_path, manifest, **options)` and supplies `re
 
 Environment identity includes assets, dynamics, calibration, source dependencies, control timing, initial conditions and scoring. Changes to any require a new release version. Do not silently use identity or generic dynamics when a fitted artifact is absent.
 
-Padlock action publication: a 10 Hz policy boundary submits an absolute pose for boundary+200 ms. Simulated compute latency is 95 ms; delivery threshold is 85 ms. This is a fixed single-pose protocol. Chunked action publication/RTC is a separate protocol, not interchangeable by name. A time limit truncates; success or dropped-key termination ends the task. Terminal observations are the last policy-visible observations; final diagnostic physics metrics live in info.
-
-Raw cylinder unlock is insufficient: padlock success also checks seating with both hands closed, finite state, hasp linkage, controller pose acceptance and pre-seat penetration. Diagnostics/oracles are labeled and excluded from benchmark scores.
+Each environment documents its action publication timing, termination conditions and scoring in its own guide.
